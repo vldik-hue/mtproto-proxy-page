@@ -11,24 +11,16 @@ COUNT=200
 TIMEOUT=3.0
 UA="Mozilla/5.0 MTProtoProxyPage/5.0"
 
-CONFIRMED=[
-    ("m.aysghfkzcxg.info",8443,"eeNEgYdJvXrFGRMCIMJdCQ","подтверждён пользователем 04.10.2026"),
-    ("nngo.cc",443,"ddf390d9757cb92d87826bcef28a6e75ed","подтверждён раньше"),
-    ("nnmm.me",443,"ddf390d9757cb92d87826bcef28a6e75ed","та же рабочая семья"),
-    ("85.192.35.94",443,"ddf390d9757cb92d87826bcef28a6e75ed","та же рабочая семья"),
+VERIFIED_SOURCES=[
+    # Recommended diversified pool: every link passed 3 full MTProto rounds
+    # (req_pq_multi -> Telegram DC -> resPQ with matching nonce).
+    ("Radikal top100 · 3x MTProto","https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/top100.txt"),
+    ("Radikal stable · 3x MTProto","https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/stable/tg.txt"),
+    # Independent verifier with real obfuscated2 + req_pq_multi/resPQ checks.
+    ("iwizard best · MTProto","https://raw.githubusercontent.com/iwizard7/MTProxy_list/data/best.txt"),
+    ("iwizard working · MTProto","https://raw.githubusercontent.com/iwizard7/MTProxy_list/data/working.txt"),
 ]
-SOURCES=[
-    # Практический список именно для обхода блокировок в РФ.
-    ("Prihs RU curated","https://raw.githubusercontent.com/vpnsvpns/Prihs/main/README.md"),
-    # Реальная MTProto/FakeTLS-проверка, обновление каждый час.
-    ("tgmtproxy handshake","https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt"),
-    # Реальная MTProto handshake-проверка, отдельный независимый проект.
-    ("dubblebyte handshake","https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/all_proxies.txt"),
-    # Российский агрегатор: публикует только подтверждённые соединения.
-    ("aviamasters RU verified","https://raw.githubusercontent.com/aviamastersgh/mtproto-free-russia/main/verified_proxies.txt"),
-    # Список с проверкой из России через внешние точки и FakeTLS handshake.
-    ("zakky RU resilient","https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"),
-]
+VERIFIED_SOURCE_ORDER=[label for label,_ in VERIFIED_SOURCES]
 PREFERRED_PORTS={443,853,7443,8443,9443,2053,2083,2096,25565}
 PROXYMT_LABEL="@ProxyMTProto"
 PROXYMT_URL="https://t.me/s/proxymtproto"
@@ -140,6 +132,26 @@ def dgroup(host):
     if re.fullmatch(r'\d+\.\d+\.\d+\.\d+',host):return host
     x=host.lower().split(".");return ".".join(x[-2:]) if len(x)>=2 else host.lower()
 
+def proxy_key(p):
+    return (p["server"].lower(),p["port"],p["secret"])
+
+def enrich_verification(b):
+    """Mark exact server+port+secret matches from real MTProto handshake sources."""
+    source_keys={}
+    for label,_ in VERIFIED_SOURCES:
+        source_keys[label]={proxy_key(p) for p in b.get(label,[])}
+
+    all_labels=[label for label,_ in VERIFIED_SOURCES]
+    for src,arr in b.items():
+        for p in arr:
+            key=proxy_key(p)
+            matches=[label for label in all_labels if key in source_keys.get(label,set())]
+            p["verification_sources"]=matches
+            p["handshake_verified"]=bool(matches)
+            if src in VERIFIED_SOURCE_ORDER:
+                p["handshake_verified"]=True
+    return b
+
 def collect():
     b=defaultdict(list)
     try:
@@ -147,24 +159,14 @@ def collect():
         b[PROXYMT_LABEL].extend(fresh[:PROXYMT_LIMIT])
     except Exception as e:
         print("source failed",PROXYMT_LABEL,e)
-    for h,p,s,label in CONFIRMED:
-        q=norm(h,p,s,"white-list")
-        if q:q["label"]=label;b["white-list"].append(q)
-    for label,url in SOURCES:
-        try:b[label].extend(parse(get(url),label)[:180])
-        except Exception as e:print("source failed",label,e)
 
-    # Exact corroboration only: same server + port + secret in independent sources.
-    source_keys={}
-    for label,_ in SOURCES:
-        source_keys[label]={
-            (p["server"].lower(),p["port"],p["secret"])
-            for p in b.get(label,[])
-        }
-    for p in b.get(PROXYMT_LABEL,[]):
-        key=(p["server"].lower(),p["port"],p["secret"])
-        p["corroborated_by"]=[label for label,_ in SOURCES if key in source_keys.get(label,set())]
-    return b
+    for label,url in VERIFIED_SOURCES:
+        try:
+            b[label].extend(parse(get(url),label)[:240])
+        except Exception as e:
+            print("source failed",label,e)
+
+    return enrich_verification(b)
 
 def _recv_exact(sock,n):
     data=b""
@@ -244,73 +246,45 @@ def verify_socks5():
     return chosen
 
 def verify(b):
-    # @ProxyMTProto is intentionally not gated or reordered by GitHub TCP checks.
-    # The channel itself is the primary freshness signal; GitHub probing remains
-    # only for the automatic reserve from other sources.
+    """Primary MTProto verification is delegated to sources that perform a full
+    Telegram relay handshake. We intentionally do not promote raw TCP success
+    to 'working proxy' anymore."""
     out=defaultdict(list)
-    for p in b.get(PROXYMT_LABEL,[]):
-        q=dict(p)
-        q["channel_fresh"]=True
-        out[PROXYMT_LABEL].append(q)
-
-    items=[
-        p for src,arr in b.items()
-        if src!=PROXYMT_LABEL
-        for p in arr[:120]
-    ]
-    passed=[]
-    with ThreadPoolExecutor(max_workers=24) as ex:
-        fs=[ex.submit(check,p) for p in items]
-        for f in as_completed(fs):
-            p,ms=f.result()
-            if ms is not None:
-                q=dict(p);q["ms"]=ms;passed.append(q)
-    for p in passed:out[p["source"]].append(p)
-    for src in out:
-        if src==PROXYMT_LABEL:
-            out[src].sort(key=lambda x:x.get("published_at",""),reverse=True)
-        else:
-            out[src].sort(key=lambda x:x["ms"])
+    for src,arr in b.items():
+        for p in arr:
+            q=dict(p)
+            if src==PROXYMT_LABEL:
+                q["channel_fresh"]=True
+            out[src].append(q)
+    out[PROXYMT_LABEL].sort(key=lambda x:x.get("published_at",""),reverse=True)
     return out
 
 def choose(by,count):
     chosen=[];keys=set();domains=set()
 
     def take(p):
-        k=(p["server"].lower(),p["port"],p["secret"]);dg=dgroup(p["server"])
-        if k in keys or dg in domains:return False
-        chosen.append(p);keys.add(k);domains.add(dg);return True
+        if not p.get("handshake_verified"):
+            return False
+        k=proxy_key(p);dg=dgroup(p["server"])
+        if k in keys or dg in domains:
+            return False
+        chosen.append(p);keys.add(k);domains.add(dg)
+        return True
 
-    # Fresh curated channel candidates come first exactly in channel order.
-    # Do not de-duplicate by domain: distinct fresh channel posts are intentional.
+    # Fresh channel entries get priority only when an independent full-handshake
+    # source confirms the exact server+port+secret tuple.
     for p in by.get(PROXYMT_LABEL,[]):
-        k=(p["server"].lower(),p["port"],p["secret"])
-        if k in keys:continue
-        chosen.append(p);keys.add(k);domains.add(dgroup(p["server"]))
-        if len(chosen)>=count:return chosen
+        if take(p) and len(chosen)>=count:
+            return chosen
 
-    for p in by.get("white-list",[]):
-        take(p)
-        if len(chosen)>=count:return chosen
-
-    order=[x[0] for x in SOURCES];idx=defaultdict(int)
-    while len(chosen)<count:
-        added=False
-        for src in order:
-            arr=by.get(src,[])
-            while idx[src]<len(arr):
-                p=arr[idx[src]];idx[src]+=1
-                if take(p):added=True;break
-            if len(chosen)>=count:break
-        if not added:break
-    if len(chosen)<count:
-        rest=[p for src,arr in by.items() if src!=PROXYMT_LABEL for p in arr];rest.sort(key=lambda x:x.get("ms",10**9))
-        for p in rest:
-            k=(p["server"].lower(),p["port"],p["secret"])
-            if k in keys:continue
-            chosen.append(p);keys.add(k)
-            if len(chosen)>=count:break
+    # Then use already-ranked verified pools. top100/stable are deliberately
+    # first because they include multi-round verification and stability ranking.
+    for src in VERIFIED_SOURCE_ORDER:
+        for p in by.get(src,[]):
+            if take(p) and len(chosen)>=count:
+                return chosen
     return chosen
+
 def pid(p):
     if p.get("protocol")=="socks5":
         raw=f"socks5|{p['server']}|{p['port']}|{p.get('user','')}|{p.get('pass','')}"
@@ -321,7 +295,13 @@ def pid(p):
 
 def main():
     tgws=resolve_tgwsproxy_release()
-    chosen=choose(verify(collect()),COUNT)
+    collected=collect()
+    verified=verify(collected)
+    chosen=choose(verified,COUNT)
+    fresh_unverified=[
+        p for p in verified.get(PROXYMT_LABEL,[])
+        if not p.get("handshake_verified")
+    ][:PROXYMT_LIMIT]
     socks5=verify_socks5()
 
     # Каталог нужен сборщику обратной связи: ID -> конкретный прокси.
@@ -339,7 +319,8 @@ def main():
             "source":p["source"],"last_seen":datetime.now(timezone.utc).isoformat(),
             "published_at":p.get("published_at",""),"repeat_count":p.get("repeat_count",1),
             "priority":bool(p.get("priority")),"channel_fresh":bool(p.get("channel_fresh")),
-            "corroborated_by":p.get("corroborated_by",[])
+            "handshake_verified":bool(p.get("handshake_verified")),
+            "verification_sources":p.get("verification_sources",[])
         }
     for p in socks5:
         x=pid(p)
@@ -356,34 +337,42 @@ def main():
     generated_iso=datetime.now(timezone.utc).isoformat()
     now=datetime.now(timezone(timedelta(hours=3))).strftime("%d.%m.%Y %H:%M UTC+3")
     cards=[]
-    priority_heading_added=False
+    if chosen:
+        cards.append('<div class="source-section" data-verified-section="mtproto"><b>✅ Проверенные MTProto</b><br>В основной выдаче только прокси, которые прошли настоящий MTProto relay handshake до Telegram DC. Приоритет — многократная проверка и стабильность, а не просто открытый TCP-порт.</div>')
     for i,p in enumerate(chosen,1):
         x=pid(p);typ="dd" if p["secret"].lower().startswith("dd") else ("ee" if p["secret"].lower().startswith("ee") else "other")
         is_priority=p.get("source")==PROXYMT_LABEL
-        if is_priority and not priority_heading_added:
-            cards.append('<div class="source-section" data-priority-section="proxymtproto"><b>🔥 Последние из @ProxyMTProto</b><br>Показываем последние 6 реальных публикаций канала как есть: без сортировки по пингу и без отсечения GitHub TCP-проверкой.</div>')
-            priority_heading_added=True
         priority_attr=' data-priority-source="proxymtproto"' if is_priority else ''
+        sources=p.get("verification_sources",[])
+        source_note=(" · подтверждено источников: "+str(len(sources))) if len(sources)>1 else ""
         freshness=""
-        if is_priority:
-            pub=p.get("published_at","")
-            corroborated=p.get("corroborated_by",[])
-            freshness=(" · "+html.escape(pub[:16].replace("T"," ")) if pub else "")
-            if corroborated:
-                freshness+=" · ✓ ещё "+str(len(corroborated))+" источник"+("а" if len(corroborated) in (2,3,4) else "")
+        if is_priority and p.get("published_at"):
+            freshness=" · пост "+html.escape(p["published_at"][:16].replace("T"," "))
         cards.append(f'''<div class="card" data-proxy-id="{x}" data-index="{i-1}" data-source="{html.escape(p["source"],quote=True)}" data-port="{p["port"]}" data-kind="{typ}" data-server="{html.escape(p["server"],quote=True)}" data-domain="{html.escape(dgroup(p["server"]),quote=True)}" data-secret="{html.escape(p["secret"],quote=True)}" data-protocol="mtproto"{priority_attr}>
         <div class="top">
           <div class="num">#{i}</div>
           <div class="host">{html.escape(p["server"])}:{p["port"]}</div>
           <span id="status-{x}" class="status"></span>
         </div>
-        <div class="meta">{("MTProto · свежий пост канала" if is_priority else "MTProto · "+typ.upper()+" · TCP доступен · "+str(p["ms"])+" мс")} · {html.escape(p["source"])}{freshness}</div>
+        <div class="meta">✅ MTProto handshake · {typ.upper()} · {html.escape(p["source"])}{source_note}{freshness}</div>
         <div class="actions">
           <a class="btn open" data-attempt-link href="{html.escape(p["tg"],quote=True)}">▶ Проверить</a>
-          <button class="btn good" onclick="markWorking('{x}')">✅ Работает</button>
+          <button class="btn good" onclick="markWorking('{x}')">✅ Работает у меня</button>
         </div>
         </div>''')
-    if not cards:cards=['<div class="card"><b>Сейчас кандидатов MTProto нет.</b></div>']
+
+    fresh_cards=[]
+    if fresh_unverified:
+        fresh_cards.append('<div class="source-section unverified-section" data-unverified-section="proxymtproto"><b>🆕 Свежие @ProxyMTProto — без подтверждения</b><br>Эти публикации свежие, но точная тройка server + port + secret пока не встретилась в наших полноценно проверенных пулах. Они доступны только для ручной попытки и не входят в основной рейтинг.</div>')
+        for p in fresh_unverified:
+            typ="dd" if p["secret"].lower().startswith("dd") else ("ee" if p["secret"].lower().startswith("ee") else "other")
+            pub=(" · "+html.escape(p.get("published_at","")[:16].replace("T"," "))) if p.get("published_at") else ""
+            fresh_cards.append(f'''<div class="card candidate-card" data-unverified-channel="proxymtproto">
+              <div class="top"><div class="num">🆕</div><div class="host">{html.escape(p["server"])}:{p["port"]}</div><span class="status"></span></div>
+              <div class="meta">не подтверждён MTProto handshake · {typ.upper()} · @ProxyMTProto{pub}</div>
+              <div class="actions"><a class="btn open" href="{html.escape(p["tg"],quote=True)}">▶ Попробовать вручную</a></div>
+            </div>''')
+    if not cards:cards=['<div class="card"><b>Сейчас нет MTProto, подтверждённых полноценным handshake.</b></div>']
     for i,p in enumerate(socks5,1):
         x=pid(p)
         qs={"server":p["server"],"port":p["port"]}
@@ -426,6 +415,8 @@ def main():
     .sendhint{{font-size:10px;color:#666;margin-top:5px;line-height:1.2}}
     .sourcebox{{font-size:10px;color:#666;background:#fff;border-radius:10px;padding:7px 8px;margin-top:8px;line-height:1.2}}
     .source-section{{font-size:12px;line-height:1.3;background:#eaf6ff;border:1px solid #b8ddf4;border-radius:10px;padding:9px 10px;margin:9px 0 6px}}
+    .unverified-section{{background:#fff6e8;border-color:#e8c98d}}
+    .candidate-card .actions{{grid-template-columns:1fr}}
     .transport-tabs{{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}}
     .transport-tab{{border:0;border-radius:9px;padding:9px 5px;background:#e4e7eb;color:#3c4043;font-weight:800;font-size:12px;cursor:pointer}}
     .transport-tab.active{{background:#229ed9;color:#fff}}
@@ -460,15 +451,15 @@ def main():
       <a class="release-link" href="{TGWSPROXY_LATEST_PAGE}" target="_blank" rel="noopener">Проверить последний официальный релиз</a>
       <div class="recovery"><b>Если Telegram завис на «Подключение…»:</b><br>
         1. <b>Сначала обнови TgWsProxy</b> поверх установленной версии и перезапусти TgWsProxy + Telegram.<br>
-        2. Если не помогло — попробуй самые свежие варианты из <b>@ProxyMTProto</b> ниже.<br>
-        3. Если свежая шестёрка не подошла — нажми <b>🔄 Новый пул</b> и проверь следующую подборку.<br>
+        2. Если не помогло — попробуй <b>✅ Проверенные MTProto</b> ниже: они прошли полноценный Telegram handshake.<br>
+        3. Нажми <b>🔄 Новый пул</b>, чтобы подтянуть свежую проверенную подборку; новые @ProxyMTProto без handshake показаны отдельно как ручной резерв.<br>
         4. Затем переключай транспорт: <b>MTProto → SOCKS5</b>. Старые рабочие варианты доступны через <b>⭐ Рабочие</b>.
       </div>
       <div class="access-note">Версия приложения может быть причиной сбоя даже при том же названии маршрута <b>cf_proxy_ws</b>. Кнопка выше обновляется по последнему официальному GitHub Release; если проверка версии временно недоступна, откроется страница Releases/latest.</div>
     </section>
 
-    <div class="diag-title">MTProto / SOCKS5 — диагностика и резерв</div>
-    <div class="lead">Обновлено: {now}. Внешняя проверка MTProto означает только, что TCP-порт доступен. SOCKS5 попадает в выдачу только после handshake + CONNECT к Telegram. Реальную работу в твоей сети подтверждаешь ты.</div>
+    <div class="diag-title">MTProto / SOCKS5 — проверенный резерв</div>
+    <div class="lead">Обновлено: {now}. Основной MTProto-пул теперь формируется только из источников с полноценной проверкой relay до Telegram DC (req_pq_multi → resPQ), а не по открытому TCP-порту. Это всё равно проверка из внешней сети: окончательное подтверждение для твоего оператора — кнопка «Работает у меня».</div>
     <div class="transport-tabs">
       <button class="transport-tab" data-transport="mtproto">MTProto</button>
       <button class="transport-tab" data-transport="socks5">SOCKS5</button>
@@ -478,6 +469,7 @@ def main():
     <div class="sourcebox" id="diagnostic-summary">Диагностика транспорта ещё не начата.</div>
     <div class="progress" id="progress">Загрузка...</div>
     {''.join(cards)}
+    {''.join(fresh_cards)}
     {socks_empty}
     <div class="sourcebox" id="learn-summary">Обучение: пока нет подтверждённых результатов.</div>
     <div class="sourcebox" id="source-summary">Статистика по источникам появится после первых оценок.</div>

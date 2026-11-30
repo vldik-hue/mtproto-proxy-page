@@ -9,6 +9,7 @@ on:
       - "test_socks5.py"
       - "test_proxymtproto.py"
       - "test_tgwsproxy.py"
+      - "test_verified_sources.py"
       - "learning.js"
       - "test_learning.mjs"
       - ".github/workflows/update-page.yml"
@@ -31,6 +32,9 @@ jobs:
 
       - name: Test TgWsProxy release resolver
         run: python3 test_tgwsproxy.py
+
+      - name: Test verified MTProto source gating
+        run: python3 test_verified_sources.py
 
       - name: Build page
         run: python3 update_page.py

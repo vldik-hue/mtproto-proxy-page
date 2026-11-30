@@ -49,7 +49,6 @@ print("transport tabs UI hooks OK")
 socks_count = len(re.findall(r'data-protocol="socks5"', html))
 assert socks_count <= 10, f"SOCKS5 diagnostic pool must be capped at 10, got {socks_count}"
 assert ('tg://socks?' in html) or ('SOCKS5: нет диагностических кандидатов' in html), "SOCKS5 mode must provide candidates or explicit empty state"
-assert 'TCP доступен' in html, "external reachability must be labeled as TCP only"
 print("SOCKS5 diagnostic UI constraints OK")
 
 
@@ -67,17 +66,15 @@ assert 'Telegram — рабочий доступ' in html, "access hub heading m
 assert 'Основной маршрут: TgWsProxy → Cloudflare/WebSocket' in html, "TgWsProxy route must remain the primary status"
 assert 'arm64-v8a.apk' in html or '/releases/latest' in html, "latest ARM64 APK or releases/latest fallback must be present"
 assert 'Samsung / Android ARM64' in html, "download CTA must clearly target Android ARM64"
-assert 'MTProto / SOCKS5 — диагностика и резерв' in html, "legacy radar must be demoted to diagnostics"
+assert 'MTProto / SOCKS5 — проверенный резерв' in html, "verified reserve heading must exist"
 assert html.index('Telegram — рабочий доступ') < html.index('data-transport="mtproto"'), "working WSS route must appear before legacy proxy tabs"
 print("Telegram access hub UI OK")
 
 
-assert 'Последние из @ProxyMTProto' in html, "fresh ProxyMTProto section must exist"
-assert 'без сортировки по пингу' in html, "UI must explain channel order is preserved"
-priority_count = html.count('data-priority-source="proxymtproto"')
-assert 1 <= priority_count <= 6, f"must show up to 6 fresh channel posts, got {priority_count}"
-assert html.index('Последние из @ProxyMTProto') < html.index('data-protocol="socks5"'), "ProxyMTProto section must appear before SOCKS5 reserve cards"
-print("ProxyMTProto fresh-feed UI OK")
+assert '✅ Проверенные MTProto' in html, "verified MTProto section must exist"
+assert 'req_pq_multi → resPQ' in html, "UI must explain full Telegram handshake"
+assert 'TCP-порту' in html, "UI must explicitly reject TCP-only verification as sufficient"
+print("verified MTProto UI OK")
 
 
 # TgWsProxy must never pin an obsolete APK. The generated page should expose the
@@ -90,7 +87,7 @@ assert 'Сначала обнови TgWsProxy' in html, "update-first recovery s
 
 # Keep the complete fallback ladder: app update -> fresh channel proxies ->
 # new pool -> MTProto/SOCKS5 reserve.
-for label in ('Последние из @ProxyMTProto', '🔄 Новый пул', 'MTProto', 'SOCKS5'):
+for label in ('✅ Проверенные MTProto', '🔄 Новый пул', 'MTProto', 'SOCKS5'):
     assert label in html, f"missing fallback option: {label}"
-assert html.index('Сначала обнови TgWsProxy') < html.index('Последние из @ProxyMTProto'), "app update must be the first recovery step"
+assert html.index('Сначала обнови TgWsProxy') < html.index('✅ Проверенные MTProto'), "app update must be the first recovery step"
 print("TgWsProxy update + proxy fallback ladder OK")

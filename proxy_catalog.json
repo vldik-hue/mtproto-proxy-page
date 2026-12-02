@@ -1,5 +1,1650 @@
 {
   "proxies": {
+    "456eee49": {
+      "protocol": "socks5",
+      "server": "198.8.94.174",
+      "port": 39078,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-02T13:53:47.222191+00:00"
+    },
+    "7be2d902": {
+      "protocol": "socks5",
+      "server": "192.252.211.193",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-02T13:53:47.222188+00:00"
+    },
+    "38af67d9": {
+      "protocol": "socks5",
+      "server": "192.111.130.2",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-02T13:53:47.222185+00:00"
+    },
+    "523a23f9": {
+      "protocol": "socks5",
+      "server": "199.66.182.243",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-02T13:53:47.222182+00:00"
+    },
+    "d540d84b": {
+      "protocol": "socks5",
+      "server": "107.174.30.94",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-02T13:53:47.222178+00:00"
+    },
+    "ddcf8bad": {
+      "protocol": "mtproto",
+      "server": "2.26.98.222",
+      "port": 443,
+      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222173+00:00"
+    },
+    "47966f05": {
+      "protocol": "mtproto",
+      "server": "45.150.110.32",
+      "port": 443,
+      "secret": "ee1c88677acf461e09e68f4ff0cef5724a617669746f2e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222171+00:00"
+    },
+    "0d63548a": {
+      "protocol": "mtproto",
+      "server": "194.120.230.37",
+      "port": 443,
+      "secret": "dd79e7010200010007f0030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222168+00:00"
+    },
+    "b5c96f42": {
+      "protocol": "mtproto",
+      "server": "2.26.98.208",
+      "port": 443,
+      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222166+00:00"
+    },
+    "59143cf5": {
+      "protocol": "mtproto",
+      "server": "irn.gta.cx",
+      "port": 443,
+      "secret": "104462821249bd7ac519130220c8dd09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222164+00:00"
+    },
+    "22f15cc4": {
+      "protocol": "mtproto",
+      "server": "2.26.98.206",
+      "port": 443,
+      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222161+00:00"
+    },
+    "3477a55b": {
+      "protocol": "mtproto",
+      "server": "sontri.bid",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c8dd09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222159+00:00"
+    },
+    "0e748f33": {
+      "protocol": "mtproto",
+      "server": "93.185.167.212",
+      "port": 443,
+      "secret": "ee1c88677acf461e09e68f4ff0cef5724a617669746f2e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222156+00:00"
+    },
+    "dd54d244": {
+      "protocol": "mtproto",
+      "server": "whatsyourname.laniva.ir",
+      "port": 8443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222153+00:00"
+    },
+    "c4ae5c17": {
+      "protocol": "mtproto",
+      "server": "87.248.129.105",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222151+00:00"
+    },
+    "c81d238d": {
+      "protocol": "mtproto",
+      "server": "77.73.135.166",
+      "port": 443,
+      "secret": "ee41ab28a235a527f950facce3193ad74e766b2e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222149+00:00"
+    },
+    "14537efc": {
+      "protocol": "mtproto",
+      "server": "sudoaptupdate-y-sudoaptupgrade-y.logmanfi.info",
+      "port": 8443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222147+00:00"
+    },
+    "99eba911": {
+      "protocol": "mtproto",
+      "server": "lynette.myrka.digital",
+      "port": 443,
+      "secret": "ee54701e1686de96a44721501a7bee9e4c6c796e657474652e6d79726b612e6469676974616c",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222144+00:00"
+    },
+    "e3d8e1f1": {
+      "protocol": "mtproto",
+      "server": "88.99.194.177",
+      "port": 443,
+      "secret": "ee7d1689af98d5e4d8f6caa0ed19d737b662726f7773696e672e79616e6465782e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222142+00:00"
+    },
+    "50de803b": {
+      "protocol": "mtproto",
+      "server": "112u.masi.ir.he6fhd.ru",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222139+00:00"
+    },
+    "16787160": {
+      "protocol": "mtproto",
+      "server": "2.27.12.116",
+      "port": 443,
+      "secret": "ee19130c695cf699d93f5a31ecf380d4426d742e736b6f746f62617a2e7275",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222137+00:00"
+    },
+    "75923f96": {
+      "protocol": "mtproto",
+      "server": "as.mkim.click",
+      "port": 443,
+      "secret": "ee2dfa3526fc70b7abd7a09eade6ccea1f61732e6d6b696d2e636c69636b",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222135+00:00"
+    },
+    "7a694bcb": {
+      "protocol": "mtproto",
+      "server": "wood.kufrel.ir",
+      "port": 443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222132+00:00"
+    },
+    "168454bc": {
+      "protocol": "mtproto",
+      "server": "87.248.129.16",
+      "port": 8443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222130+00:00"
+    },
+    "392da85f": {
+      "protocol": "mtproto",
+      "server": "46.224.220.150",
+      "port": 443,
+      "secret": "eedfc04a3770990789e814bb9d3aa32eb57777772e6d6963726f736f66742e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222127+00:00"
+    },
+    "3db54ecd": {
+      "protocol": "mtproto",
+      "server": "checker-mizban.dablecheckz.info",
+      "port": 8443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222125+00:00"
+    },
+    "c682d48c": {
+      "protocol": "mtproto",
+      "server": "87.248.129.99",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222122+00:00"
+    },
+    "2f237f29": {
+      "protocol": "mtproto",
+      "server": "155.133.23.254",
+      "port": 443,
+      "secret": "eee8277a17e556102934f361d7ca7fc87e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222120+00:00"
+    },
+    "951e4ada": {
+      "protocol": "mtproto",
+      "server": "mizban-p.iaubpanel.info",
+      "port": 8443,
+      "secret": "1603010200010001fc030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222117+00:00"
+    },
+    "c6973d51": {
+      "protocol": "mtproto",
+      "server": "87.248.129.186",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222115+00:00"
+    },
+    "a4e3a751": {
+      "protocol": "mtproto",
+      "server": "45.134.38.140",
+      "port": 443,
+      "secret": "eebc5d6507a0d6a03acbefd1798adc14af7777772e6170617261742e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222112+00:00"
+    },
+    "a63c8734": {
+      "protocol": "mtproto",
+      "server": "dastan.sarnevesht.space",
+      "port": 443,
+      "secret": "10400103324995b07c030386e886e7f1",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222110+00:00"
+    },
+    "22f127d0": {
+      "protocol": "mtproto",
+      "server": "t1.lava-pro.ru",
+      "port": 443,
+      "secret": "eeee8a146043897a2cc8789f98227f3ae774312e6c6176612d70726f2e7275",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222107+00:00"
+    },
+    "0b843c39": {
+      "protocol": "mtproto",
+      "server": "85.90.244.164",
+      "port": 443,
+      "secret": "eed5026c2375e5afa5174552eb8199edbe7777772e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222105+00:00"
+    },
+    "70923372": {
+      "protocol": "mtproto",
+      "server": "name.namenewok.info",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222102+00:00"
+    },
+    "a66c358e": {
+      "protocol": "mtproto",
+      "server": "akenai.tg",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222100+00:00"
+    },
+    "b567959d": {
+      "protocol": "mtproto",
+      "server": "150.241.70.0",
+      "port": 443,
+      "secret": "eefd4933b3863b668128a246b6cb2249016170692d6d6170732e79616e6465782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222098+00:00"
+    },
+    "3510f6c9": {
+      "protocol": "mtproto",
+      "server": "www.firoeeni.info",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c8dd09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222095+00:00"
+    },
+    "b92ebe51": {
+      "protocol": "mtproto",
+      "server": "pinklove.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222093+00:00"
+    },
+    "53bfe488": {
+      "protocol": "mtproto",
+      "server": "194.163.167.213",
+      "port": 443,
+      "secret": "ee316df12aa93e4b3b96a782d5b9112a05636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222090+00:00"
+    },
+    "742fbb05": {
+      "protocol": "mtproto",
+      "server": "dev.vetka.rest",
+      "port": 443,
+      "secret": "eecdd6a7c79fc13f435c20a0874f0658da6465762e7665746b612e72657374",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222088+00:00"
+    },
+    "b500a2b4": {
+      "protocol": "mtproto",
+      "server": "s.rkn.tg",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222085+00:00"
+    },
+    "bda9ff74": {
+      "protocol": "mtproto",
+      "server": "167.86.100.17",
+      "port": 443,
+      "secret": "eee26c8002852c6d9c74ec17c8532d2dfb636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222083+00:00"
+    },
+    "7cf86a59": {
+      "protocol": "mtproto",
+      "server": "jy7nf.ir.meli-n13.info",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222081+00:00"
+    },
+    "fb7b5c23": {
+      "protocol": "mtproto",
+      "server": "y0u-found-a-way-ou7-of-gorphosts-lockd0wn.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222078+00:00"
+    },
+    "e6e94f00": {
+      "protocol": "mtproto",
+      "server": "2.27.59.225",
+      "port": 443,
+      "secret": "eebe232d8569992025370b3fd21684a9576c696e6b2e6d61782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222075+00:00"
+    },
+    "d26c7b41": {
+      "protocol": "mtproto",
+      "server": "cdn.divpal.com",
+      "port": 8443,
+      "secret": "dd71889eb517157210d61df330a5f11d95",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222072+00:00"
+    },
+    "1a0d7dc6": {
+      "protocol": "mtproto",
+      "server": "i-love-boobs.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222070+00:00"
+    },
+    "0ab1eb8c": {
+      "protocol": "mtproto",
+      "server": "194.163.176.31",
+      "port": 443,
+      "secret": "ee5ef4c4585425038d6a4cdad33fb89980636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222067+00:00"
+    },
+    "050d8cbe": {
+      "protocol": "mtproto",
+      "server": "mtproto.online",
+      "port": 443,
+      "secret": "ee139e0ee36150c1ea3bf299796586b5457777772e7674622e7275",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222064+00:00"
+    },
+    "fbd322e2": {
+      "protocol": "mtproto",
+      "server": "sv3.hajhossein.observer",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222062+00:00"
+    },
+    "92029725": {
+      "protocol": "mtproto",
+      "server": "95.111.246.113",
+      "port": 443,
+      "secret": "ee5c00289ce1b8653231f033e307807741636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222060+00:00"
+    },
+    "c1c74898": {
+      "protocol": "mtproto",
+      "server": "65.109.244.5",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222057+00:00"
+    },
+    "c85b558e": {
+      "protocol": "mtproto",
+      "server": "tg.getrocket.me",
+      "port": 443,
+      "secret": "eef84b5bf22712eba2c12b8c0582237add74672e676574726f636b65742e6d65",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222055+00:00"
+    },
+    "30f0e879": {
+      "protocol": "mtproto",
+      "server": "144.91.121.19",
+      "port": 443,
+      "secret": "ee54ce9cd90f33ee193591f8583b823ea9636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222052+00:00"
+    },
+    "24f673cc": {
+      "protocol": "mtproto",
+      "server": "ohdox.ir.ir.ir.meli-n12.info",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222033+00:00"
+    },
+    "f1d86382": {
+      "protocol": "mtproto",
+      "server": "exp.proxy.digitalresistance.dog",
+      "port": 443,
+      "secret": "eed41d8cd98f00b204e9800998ecf8322e7777772e676f6f676c652e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222031+00:00"
+    },
+    "19acd9d8": {
+      "protocol": "mtproto",
+      "server": "95.111.234.50",
+      "port": 443,
+      "secret": "ee349a239357a92e695d3fa1af04bf3e2c636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222028+00:00"
+    },
+    "60e7e3b7": {
+      "protocol": "mtproto",
+      "server": "ws24.ir.sam-pars.ir.hamann-motorsports.ir.ip-market.ir.norden-co.com.misaghtalayieh.ir.tiwall.io.saatchi.space",
+      "port": 443,
+      "secret": "ddf0eeb0bd9adc4fd4a93994ee3b2a216b",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222026+00:00"
+    },
+    "6cdd2abf": {
+      "protocol": "mtproto",
+      "server": "t.meow-network.com",
+      "port": 443,
+      "secret": "ee5622e11fff3e49bcc85280197a6106b5742e6d656f772d6e6574776f726b2e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222023+00:00"
+    },
+    "60391fd2": {
+      "protocol": "mtproto",
+      "server": "82.208.21.114",
+      "port": 443,
+      "secret": "ee5bd447d48aa948351cd8c6a85f7a7507636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222021+00:00"
+    },
+    "c057a7cd": {
+      "protocol": "mtproto",
+      "server": "65.109.106.132",
+      "port": 443,
+      "secret": "dd79e7010200010007f0030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222018+00:00"
+    },
+    "2705e1ef": {
+      "protocol": "mtproto",
+      "server": "ams2.tlgfast.com",
+      "port": 443,
+      "secret": "ee2a4905e52c0b5fa1b009ec835de0e9b6616d73322e746c67666173742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222016+00:00"
+    },
+    "bca6f3e5": {
+      "protocol": "mtproto",
+      "server": "104.105.18.26",
+      "port": 443,
+      "secret": "ee3a4c2b816be46f6a0decf43209106a307777772e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222013+00:00"
+    },
+    "ced9baa5": {
+      "protocol": "mtproto",
+      "server": "web-ir.4allbest.shop",
+      "port": 443,
+      "secret": "00000000000000000000000000000000",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222011+00:00"
+    },
+    "20135a2c": {
+      "protocol": "mtproto",
+      "server": "i-love-hse.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222009+00:00"
+    },
+    "745de70b": {
+      "protocol": "mtproto",
+      "server": "31.220.72.224",
+      "port": 443,
+      "secret": "eea53322ad1baa135a8fcc2d5d6bff6e3a636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.222006+00:00"
+    },
+    "f0be4767": {
+      "protocol": "mtproto",
+      "server": "82.39.165.231",
+      "port": 443,
+      "secret": "eedb90c023c0d4c88896496f718461762c7777772e6d6963726f736f66742e636f6d",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.222003+00:00"
+    },
+    "6c80a29c": {
+      "protocol": "mtproto",
+      "server": "skill-issue.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.222001+00:00"
+    },
+    "feeb1082": {
+      "protocol": "mtproto",
+      "server": "173.249.42.146",
+      "port": 443,
+      "secret": "ee9c358bfbf24551ff7bb4a7f2c33bc298636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221999+00:00"
+    },
+    "7b66fb2d": {
+      "protocol": "mtproto",
+      "server": "65.109.98.231",
+      "port": 443,
+      "secret": "dd79e7010200010007f0030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221996+00:00"
+    },
+    "074bb074": {
+      "protocol": "mtproto",
+      "server": "cover-acid.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221994+00:00"
+    },
+    "51b5b8ac": {
+      "protocol": "mtproto",
+      "server": "31.220.77.123",
+      "port": 443,
+      "secret": "eedac749bb24f965a81b697e1418be00f2636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221991+00:00"
+    },
+    "403356bf": {
+      "protocol": "mtproto",
+      "server": "5.222.20.225",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221989+00:00"
+    },
+    "cabc7e0c": {
+      "protocol": "mtproto",
+      "server": "grin-idle.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221986+00:00"
+    },
+    "628a5afe": {
+      "protocol": "mtproto",
+      "server": "89.34.230.23",
+      "port": 443,
+      "secret": "ee71fe479cbecef04a10072a5c551ccee0666173746573742e6d796d6e622e6972",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221984+00:00"
+    },
+    "43603618": {
+      "protocol": "mtproto",
+      "server": "5.222.17.103",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221982+00:00"
+    },
+    "c7646e7a": {
+      "protocol": "mtproto",
+      "server": "0xb00b5.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221979+00:00"
+    },
+    "7ffb45fa": {
+      "protocol": "mtproto",
+      "server": "213.182.213.250",
+      "port": 443,
+      "secret": "eedd0d34d34d34d34d34d34d34d34d34d3636861746770742e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221977+00:00"
+    },
+    "0d8f1aa1": {
+      "protocol": "mtproto",
+      "server": "5.222.20.63",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221974+00:00"
+    },
+    "fce470ce": {
+      "protocol": "mtproto",
+      "server": "ctfd-is-shit.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221972+00:00"
+    },
+    "9132d6b6": {
+      "protocol": "mtproto",
+      "server": "194.163.165.73",
+      "port": 443,
+      "secret": "ee5b0d176070681ea5d49184d258f65601636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221970+00:00"
+    },
+    "bb80fbb9": {
+      "protocol": "mtproto",
+      "server": "5.222.28.85",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221967+00:00"
+    },
+    "eecedf78": {
+      "protocol": "mtproto",
+      "server": "who-are-you.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221964+00:00"
+    },
+    "36b1f700": {
+      "protocol": "mtproto",
+      "server": "193.41.5.238",
+      "port": 443,
+      "secret": "ee271a79a8c3ffc97950025632d757aa227777772e6d736e2e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221962+00:00"
+    },
+    "c3f9b368": {
+      "protocol": "mtproto",
+      "server": "148.251.77.157",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221959+00:00"
+    },
+    "e7e219f0": {
+      "protocol": "mtproto",
+      "server": "bb.ew-n.xyz",
+      "port": 8443,
+      "secret": "ee5d1b98ffa9c654ee8d2c63a2bd4d9df962622e65772d6e2e78797a",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221957+00:00"
+    },
+    "678613fb": {
+      "protocol": "mtproto",
+      "server": "132.243.235.188",
+      "port": 443,
+      "secret": "eecff01a06513433100e81c6eadff452e779616e6465782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221954+00:00"
+    },
+    "90ed6e20": {
+      "protocol": "mtproto",
+      "server": "5.222.28.84",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221952+00:00"
+    },
+    "225d2665": {
+      "protocol": "mtproto",
+      "server": "espress0-macch1ato-p0r-favor3.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221949+00:00"
+    },
+    "a007938b": {
+      "protocol": "mtproto",
+      "server": "144.91.103.128",
+      "port": 443,
+      "secret": "eeaa903e37383f45634680557033e5bd71636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221947+00:00"
+    },
+    "75d551ff": {
+      "protocol": "mtproto",
+      "server": "5.222.28.90",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221944+00:00"
+    },
+    "95819f57": {
+      "protocol": "mtproto",
+      "server": "i-love-femboys.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221942+00:00"
+    },
+    "1c4b384b": {
+      "protocol": "mtproto",
+      "server": "31.220.78.13",
+      "port": 443,
+      "secret": "eeb7593091b2b69853cbc292c2e2084b80636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221940+00:00"
+    },
+    "20678874": {
+      "protocol": "mtproto",
+      "server": "65.109.214.109",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221937+00:00"
+    },
+    "8ad7d874": {
+      "protocol": "mtproto",
+      "server": "focus-ultimate.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221935+00:00"
+    },
+    "e7762a60": {
+      "protocol": "mtproto",
+      "server": "89.117.63.176",
+      "port": 443,
+      "secret": "ee4e3346cfb87699c595c051b55e3705d2636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221932+00:00"
+    },
+    "a001163a": {
+      "protocol": "mtproto",
+      "server": "5.222.31.158",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221929+00:00"
+    },
+    "b83c0bc6": {
+      "protocol": "mtproto",
+      "server": "i-love-cu.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221927+00:00"
+    },
+    "05caa7f4": {
+      "protocol": "mtproto",
+      "server": "207.180.203.24",
+      "port": 443,
+      "secret": "eee07026480787cbb217c9eafd37bce95b73332e616d617a6f6e6177732e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221924+00:00"
+    },
+    "a309a516": {
+      "protocol": "mtproto",
+      "server": "5.222.26.56",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221921+00:00"
+    },
+    "dab64aa5": {
+      "protocol": "mtproto",
+      "server": "believe-gravity.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221919+00:00"
+    },
+    "f500925e": {
+      "protocol": "mtproto",
+      "server": "37.203.37.12",
+      "port": 443,
+      "secret": "ee101010ff0f480653fffffff5006e2e696d656469612e737465616d706f77657265642e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221917+00:00"
+    },
+    "256b9324": {
+      "protocol": "mtproto",
+      "server": "5.222.28.41",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221914+00:00"
+    },
+    "c983ad48": {
+      "protocol": "mtproto",
+      "server": "barsik.subaru-volga.com",
+      "port": 443,
+      "secret": "ee04daa35f7150d1d16c43f270c26831086a61726b6f2e6d79726b612e6469676974616c",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221911+00:00"
+    },
+    "d4249adb": {
+      "protocol": "mtproto",
+      "server": "132.243.255.213",
+      "port": 8443,
+      "secret": "ee1cb716c75f62f696a1b8381a2261db637777772e7477697463682e7476",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221909+00:00"
+    },
+    "c992b8ac": {
+      "protocol": "mtproto",
+      "server": "132.243.235.143",
+      "port": 443,
+      "secret": "ee1a043ca04520458fe7fc96309b095f3679616e6465782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221906+00:00"
+    },
+    "5c560592": {
+      "protocol": "mtproto",
+      "server": "5.222.9.115",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221903+00:00"
+    },
+    "d9b6fead": {
+      "protocol": "mtproto",
+      "server": "parts.kemerovo.online",
+      "port": 443,
+      "secret": "ee1111222233334444555566667777888874342e6d79726b612e6469676974616c",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221901+00:00"
+    },
+    "cd1734c4": {
+      "protocol": "mtproto",
+      "server": "m4in-fr4mes-are-comp1ex-but-cut3.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221898+00:00"
+    },
+    "a7a52f13": {
+      "protocol": "mtproto",
+      "server": "72.56.78.99",
+      "port": 443,
+      "secret": "eea1b303bada01b81e3f48d38511e95e9031632e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221896+00:00"
+    },
+    "35c4b032": {
+      "protocol": "mtproto",
+      "server": "65.21.227.204",
+      "port": 443,
+      "secret": "dd79e7010200010007f0030386e24c3add",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221893+00:00"
+    },
+    "73beba83": {
+      "protocol": "mtproto",
+      "server": "irl.firemedia.digital",
+      "port": 443,
+      "secret": "eeadd144b0531c1a9f5947e3cb29dc4fd569726c2e666972656d656469612e6469676974616c",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221891+00:00"
+    },
+    "155182c4": {
+      "protocol": "mtproto",
+      "server": "5hu7-up-4nd-sell-me-mor3-th353-chocol47e5.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221888+00:00"
+    },
+    "34b090e4": {
+      "protocol": "mtproto",
+      "server": "31.220.73.93",
+      "port": 443,
+      "secret": "eefd4d1b6a40aef75802cb6569f0615e11636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221885+00:00"
+    },
+    "20525785": {
+      "protocol": "mtproto",
+      "server": "65.109.11.103",
+      "port": 443,
+      "secret": "dda67cd6add6276704167526bdea169979",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221883+00:00"
+    },
+    "c4480def": {
+      "protocol": "mtproto",
+      "server": "www.zone51.website",
+      "port": 443,
+      "secret": "ee3c3e7fd2980e2b3c5d8ffaf8bf4caffa7777772e7a6f6e6535312e77656273697465",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221880+00:00"
+    },
+    "3e19fd61": {
+      "protocol": "mtproto",
+      "server": "79.137.196.223",
+      "port": 2053,
+      "secret": "eeee1701dff011da0ee1313d584fc565187777772e636c6f7564666c6172652e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221878+00:00"
+    },
+    "678d31b4": {
+      "protocol": "mtproto",
+      "server": "31.220.78.93",
+      "port": 443,
+      "secret": "ee5fcec9b1bf68764858dcb930f393ee72636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221875+00:00"
+    },
+    "1b60255d": {
+      "protocol": "mtproto",
+      "server": "178.105.249.190",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221873+00:00"
+    },
+    "7f987779": {
+      "protocol": "mtproto",
+      "server": "pub.ultra-fast.cc",
+      "port": 443,
+      "secret": "ee13f5cbda956d421b374d5d7bfa264f617075622e756c7472612d666173742e6363",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221870+00:00"
+    },
+    "5fa687c8": {
+      "protocol": "mtproto",
+      "server": "calcium-credit.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221868+00:00"
+    },
+    "4b8c3621": {
+      "protocol": "mtproto",
+      "server": "167.86.81.232",
+      "port": 443,
+      "secret": "ee225f29b78fa2a218d8bd70158e9ecc2c636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221865+00:00"
+    },
+    "2fb1fd9b": {
+      "protocol": "mtproto",
+      "server": "49.13.59.213",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221862+00:00"
+    },
+    "b1781589": {
+      "protocol": "mtproto",
+      "server": "au.telechatgram.in",
+      "port": 8443,
+      "secret": "ee93347c71bba50740c51ae7052ed6b9e3636c6f7564666c6172652e636f6d",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221860+00:00"
+    },
+    "d3e54045": {
+      "protocol": "mtproto",
+      "server": "87.248.129.97",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221858+00:00"
+    },
+    "58b5f456": {
+      "protocol": "mtproto",
+      "server": "31.220.77.172",
+      "port": 443,
+      "secret": "eec42425e9d0f27562ec958ced3cde9c3b636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221855+00:00"
+    },
+    "475d7cbc": {
+      "protocol": "mtproto",
+      "server": "88.99.211.3",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221853+00:00"
+    },
+    "da0ee693": {
+      "protocol": "mtproto",
+      "server": "static.b-telega.shop",
+      "port": 443,
+      "secret": "ee9a3f90be73d8392fd072f9860a2699de7374617469632e622d74656c6567612e73686f70",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221850+00:00"
+    },
+    "d79b8082": {
+      "protocol": "mtproto",
+      "server": "87.248.129.47",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221847+00:00"
+    },
+    "b70c86c8": {
+      "protocol": "mtproto",
+      "server": "31.220.76.169",
+      "port": 443,
+      "secret": "eedb527145eb548da774b24e6c11d02021636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221845+00:00"
+    },
+    "0c508c6c": {
+      "protocol": "mtproto",
+      "server": "www.esantion.info",
+      "port": 443,
+      "secret": "00000000000000000000000000000000",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221842+00:00"
+    },
+    "b8538cff": {
+      "protocol": "mtproto",
+      "server": "srv-oowshw.smbiran.shop",
+      "port": 443,
+      "secret": "ee34f951f4eb7c490e26873500839bc4a1646c2e676f6f676c652e636f6d",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221840+00:00"
+    },
+    "462d48f1": {
+      "protocol": "mtproto",
+      "server": "owner-explain.top",
+      "port": 853,
+      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221838+00:00"
+    },
+    "9286ec74": {
+      "protocol": "mtproto",
+      "server": "141.94.158.18",
+      "port": 443,
+      "secret": "eec37763c83384df9e52d8681b81b525557777772e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221835+00:00"
+    },
+    "07176215": {
+      "protocol": "mtproto",
+      "server": "49.12.211.210",
+      "port": 443,
+      "secret": "dd79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221832+00:00"
+    },
+    "4176ff17": {
+      "protocol": "mtproto",
+      "server": "teledomen.lol",
+      "port": 443,
+      "secret": "ee47865459ee8e60d17b7374b5c7b53d086d6170792e636f6d",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221830+00:00"
+    },
+    "210709c0": {
+      "protocol": "mtproto",
+      "server": "95.179.255.101",
+      "port": 443,
+      "secret": "ee7a6047adf345e77b0fcb75c92485211a7777772e6d6f7a696c6c612e6f7267",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221827+00:00"
+    },
+    "8c284775": {
+      "protocol": "mtproto",
+      "server": "87.58.201.189",
+      "port": 443,
+      "secret": "ee1caa97e5002aec0421f8c5b04a53c0e37362657262616e6b2e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221824+00:00"
+    },
+    "9741dc7f": {
+      "protocol": "mtproto",
+      "server": "46.225.253.114",
+      "port": 8443,
+      "secret": "dd104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221822+00:00"
+    },
+    "0542cff3": {
+      "protocol": "mtproto",
+      "server": "proxy.nizya.club",
+      "port": 443,
+      "secret": "ee05cf8e164f926f4a664b2404d276a1d670726f78792e6e697a79612e636c7562",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221820+00:00"
+    },
+    "c20559e1": {
+      "protocol": "mtproto",
+      "server": "87.248.129.130",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221817+00:00"
+    },
+    "b3e8854c": {
+      "protocol": "mtproto",
+      "server": "45.38.23.169",
+      "port": 443,
+      "secret": "eee2970b9a0d34e958110ee25e8bc8378d6d61696c2e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221815+00:00"
+    },
+    "e17035d6": {
+      "protocol": "mtproto",
+      "server": "91.107.150.42",
+      "port": 8443,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221812+00:00"
+    },
+    "cfa47267": {
+      "protocol": "mtproto",
+      "server": "tori.fi.endpro.tech",
+      "port": 443,
+      "secret": "eee68e265d96da13efc2ce1337910da6de746f72692e6669",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221810+00:00"
+    },
+    "2e0902e3": {
+      "protocol": "mtproto",
+      "server": "87.248.129.135",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221807+00:00"
+    },
+    "f9b435f0": {
+      "protocol": "mtproto",
+      "server": "108.181.122.255",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add63646e2e79656b74616e65742e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221805+00:00"
+    },
+    "988239d5": {
+      "protocol": "mtproto",
+      "server": "max.kimt.click",
+      "port": 443,
+      "secret": "ee1b153cf06dbd43c6085c359a6702eb936d61782e6b696d742e636c69636b",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221802+00:00"
+    },
+    "9d0f1e04": {
+      "protocol": "mtproto",
+      "server": "lok1atomi.pr.deampro.pw",
+      "port": 443,
+      "secret": "ee85e36b1fea9add1b2b9de8996259df0f662d70312d733031352d3934356139666164653832312d3162623736356263333438612e6c6f6b3161746f6d692e70722e6465616d70726f2e7077",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221800+00:00"
+    },
+    "2ffc558c": {
+      "protocol": "mtproto",
+      "server": "45.67.217.181",
+      "port": 443,
+      "secret": "ee3b9d9072bf6fde24084b8f73fc2a13c97777772e636c6f7564666c6172652e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221797+00:00"
+    },
+    "c0617f18": {
+      "protocol": "mtproto",
+      "server": "78.17.71.42",
+      "port": 443,
+      "secret": "eeec75b855ebcc01c982f3e013af8ed92a7777772e79616e6465782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221794+00:00"
+    },
+    "a679071b": {
+      "protocol": "mtproto",
+      "server": "217.144.187.230",
+      "port": 443,
+      "secret": "ee68ae8284982465dfcb198342d01cdedb6f7a6f6e2e7275",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221792+00:00"
+    },
+    "41360c87": {
+      "protocol": "mtproto",
+      "server": "2.26.52.23",
+      "port": 443,
+      "secret": "ee5018602bc9cb9124a5c1cb0154634ad2706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221789+00:00"
+    },
+    "40f9b42c": {
+      "protocol": "mtproto",
+      "server": "87.248.129.196",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221787+00:00"
+    },
+    "f234a72e": {
+      "protocol": "mtproto",
+      "server": "50.7.41.162",
+      "port": 443,
+      "secret": "ee011808bcccfd224644ca7f231846a7d46d61782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221785+00:00"
+    },
+    "b41dc59f": {
+      "protocol": "mtproto",
+      "server": "87.248.144.253",
+      "port": 2096,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221782+00:00"
+    },
+    "31c6df47": {
+      "protocol": "mtproto",
+      "server": "tg3.rebirthconnect.com",
+      "port": 443,
+      "secret": "eefa363bb56fadd55d91a88924745ae54e7467332e72656269727468636f6e6e6563742e636f6d",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221779+00:00"
+    },
+    "65b7e9e5": {
+      "protocol": "mtproto",
+      "server": "87.248.129.216",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221777+00:00"
+    },
+    "031dd541": {
+      "protocol": "mtproto",
+      "server": "150.230.124.161",
+      "port": 443,
+      "secret": "ee99b282cc5e627c76312e9a8bdb9d09787777772e727562696b612e6972",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221774+00:00"
+    },
+    "021a0210": {
+      "protocol": "mtproto",
+      "server": "87.248.144.249",
+      "port": 2096,
+      "secret": "79e344818749bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221771+00:00"
+    },
+    "2c963f89": {
+      "protocol": "mtproto",
+      "server": "2.27.42.26",
+      "port": 443,
+      "secret": "eeee2df95325c79fa3a3b5a559bd59adfd706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221768+00:00"
+    },
+    "9a96f755": {
+      "protocol": "mtproto",
+      "server": "87.248.129.221",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221765+00:00"
+    },
+    "ca26d69d": {
+      "protocol": "mtproto",
+      "server": "209.127.228.162",
+      "port": 443,
+      "secret": "ee32b920dffb51643028e2f6b878d4eac16170706c652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221763+00:00"
+    },
+    "a442a408": {
+      "protocol": "mtproto",
+      "server": "176.117.107.91",
+      "port": 443,
+      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221760+00:00"
+    },
+    "af8761c3": {
+      "protocol": "mtproto",
+      "server": "darkdept.store",
+      "port": 8443,
+      "secret": "ee4cdc677c2048afa846136f4a70c05e827777772e6461726b646570742e73746f7265",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221757+00:00"
+    },
+    "b7231f0e": {
+      "protocol": "mtproto",
+      "server": "87.248.129.98",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221755+00:00"
+    },
+    "1d21d8e0": {
+      "protocol": "mtproto",
+      "server": "5.78.77.99",
+      "port": 443,
+      "secret": "ee00000000000000000000000000000000616e6e6173682e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221752+00:00"
+    },
+    "141b163d": {
+      "protocol": "mtproto",
+      "server": "176.117.107.251",
+      "port": 443,
+      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221749+00:00"
+    },
+    "391ac224": {
+      "protocol": "mtproto",
+      "server": "2.26.7.252",
+      "port": 443,
+      "secret": "eeb747920e217dbcbb7aa533b7278bf02f706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221747+00:00"
+    },
+    "30e23b7e": {
+      "protocol": "mtproto",
+      "server": "87.248.129.195",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221744+00:00"
+    },
+    "72702d21": {
+      "protocol": "mtproto",
+      "server": "169.197.142.225",
+      "port": 443,
+      "secret": "ee32b920dffb51643028e2f6b878d4eac164697661722e6972",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221742+00:00"
+    },
+    "9fb1ff6d": {
+      "protocol": "mtproto",
+      "server": "85.133.219.11",
+      "port": 8443,
+      "secret": "104462821249bd7ac519130220c25d09",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221739+00:00"
+    },
+    "e746a8f2": {
+      "protocol": "mtproto",
+      "server": "2.27.42.65",
+      "port": 443,
+      "secret": "eef71bc22c81b68c59a26beabda30e4315706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221736+00:00"
+    },
+    "a94d3dcb": {
+      "protocol": "mtproto",
+      "server": "87.248.129.190",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221734+00:00"
+    },
+    "58af55b0": {
+      "protocol": "mtproto",
+      "server": "45.38.249.69",
+      "port": 443,
+      "secret": "ee698fd974cbcaf89cb4d3f57788efdeff7777772e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221731+00:00"
+    },
+    "2ff5572c": {
+      "protocol": "mtproto",
+      "server": "212.118.53.195",
+      "port": 443,
+      "secret": "dd4482437e89f9af8929514eee7faaf61f",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221729+00:00"
+    },
+    "198c43c7": {
+      "protocol": "mtproto",
+      "server": "31.76.77.197",
+      "port": 443,
+      "secret": "eea04d93701c5912f1e58cf67161dd45f6706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221727+00:00"
+    },
+    "6d22f467": {
+      "protocol": "mtproto",
+      "server": "87.248.129.201",
+      "port": 443,
+      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221724+00:00"
+    },
+    "2cea9043": {
+      "protocol": "mtproto",
+      "server": "edge.turboass.live",
+      "port": 443,
+      "secret": "7lERb0AYorPfyb2ihsUq_p9lZGdlLnR1cmJvYXNzLmxpdmU`",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221722+00:00"
+    },
+    "4c84dae6": {
+      "protocol": "mtproto",
+      "server": "95.182.114.239",
+      "port": 443,
+      "secret": "eeeb07bebf3a073e4c4bb4d5a19ca676ee7777772e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221719+00:00"
+    },
+    "5b97ad51": {
+      "protocol": "mtproto",
+      "server": "188.137.238.157",
+      "port": 443,
+      "secret": "ee03875d59a8811ad19f914ecb9a8919",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221717+00:00"
+    },
+    "c49cfd18": {
+      "protocol": "mtproto",
+      "server": "2.26.85.57",
+      "port": 443,
+      "secret": "ee470ad979df6233ed96590c3dcde61b42706c617932676f2e636c6f7564",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221714+00:00"
+    },
+    "14da3cee": {
+      "protocol": "mtproto",
+      "server": "194.146.12.253",
+      "port": 8443,
+      "secret": "ee4cdc677c2048afa846136f4a70c05e827777772e6461726b646570742e73746f7265",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221711+00:00"
+    },
+    "64aee386": {
+      "protocol": "mtproto",
+      "server": "predator-artist.top",
+      "port": 853,
+      "secret": "7lTOMw5GkMwpfSsDH_PyiLBtdC5ha2VuYWkuY2xpY2s)",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221708+00:00"
+    },
+    "99704347": {
+      "protocol": "mtproto",
+      "server": "ftp.jinxandjack.co.uk",
+      "port": 443,
+      "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221706+00:00"
+    },
+    "9e9d3dc8": {
+      "protocol": "mtproto",
+      "server": "37.114.37.93",
+      "port": 443,
+      "secret": "ee100bf723c989ac93cf96a44e108fe87e6769746875622e636f6d",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221703+00:00"
+    },
+    "26f5e839": {
+      "protocol": "mtproto",
+      "server": "178.236.245.98",
+      "port": 443,
+      "secret": "ee86b4315adbe231d1a6398b057f9869e86f7a6f6e2e7275",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221700+00:00"
+    },
+    "dc9e5477": {
+      "protocol": "mtproto",
+      "server": "190.2.144.63",
+      "port": 443,
+      "secret": "eea3c15217ac9f487f3a9c2a1cab661ebb7777772e676f6f676c652e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221698+00:00"
+    },
+    "bf023f17": {
+      "protocol": "mtproto",
+      "server": "shared2.ddproxy.xyz",
+      "port": 443,
+      "secret": "7t3d3d3d3d3d3d3d3d3d3d1tLmJlYm9vLnJ1`",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221696+00:00"
+    },
+    "cc191561": {
+      "protocol": "mtproto",
+      "server": "proxy-ru.wearvpn.online",
+      "port": 443,
+      "secret": "ee095b4c07061fa18ae9374091be8a8c4e79616e6465782e7275",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221693+00:00"
+    },
+    "c9f25c0e": {
+      "protocol": "mtproto",
+      "server": "176.117.107.50",
+      "port": 443,
+      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221690+00:00"
+    },
+    "039c314b": {
+      "protocol": "mtproto",
+      "server": "177.202.67.229",
+      "port": 443,
+      "secret": "ee59e09347d9a61afe7dfaa53d46d55bfd646576656c6f7065722e6e76696469612e636f6d",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221688+00:00"
+    },
+    "84cdedd3": {
+      "protocol": "mtproto",
+      "server": "85.17.89.193",
+      "port": 443,
+      "secret": "ee76f6583e6b509d946c56287a9ca59dc362726f7773696e672e79616e6465782e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221685+00:00"
+    },
+    "63639525": {
+      "protocol": "mtproto",
+      "server": "edge.tidalcache.com",
+      "port": 443,
+      "secret": "7lyJqyAmbOdZ-WoHRbY9fN9lZGdlLnRpZGFsY2FjaGUuY29t`",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221682+00:00"
+    },
+    "c1a7988a": {
+      "protocol": "mtproto",
+      "server": "172.65.186.19",
+      "port": 443,
+      "secret": "ee09db815a6d82a31fda76f872230c69d7706b676275696c642e6f7267",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221680+00:00"
+    },
+    "550fd78c": {
+      "protocol": "mtproto",
+      "server": "176.117.107.179",
+      "port": 443,
+      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221677+00:00"
+    },
+    "6c6f9843": {
+      "protocol": "mtproto",
+      "server": "redflag.yazaebalsyadelatproxy.uk",
+      "port": 443,
+      "secret": "ee69e899d89ec68e220ca177557322b27f726564666c61672e79617a616562616c73796164656c617470726f78792e6363",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221674+00:00"
+    },
+    "2f49369f": {
+      "protocol": "mtproto",
+      "server": "185.214.101.204",
+      "port": 8443,
+      "secret": "ee4a5fca6f70a8d6f40d48660c7ab8f16c7777772e636c6f7564666c6172652e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221671+00:00"
+    },
+    "080c4c5d": {
+      "protocol": "mtproto",
+      "server": "akenai.top",
+      "port": 853,
+      "secret": "7lTOMw5GkMwpfSsDH_PyiLBtdC5ha2VuYWkuY2xpY2s)",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221668+00:00"
+    },
+    "3649f221": {
+      "protocol": "mtproto",
+      "server": "172.65.234.91",
+      "port": 443,
+      "secret": "ee79e344818749bd7ac519130220c25d0973706565642e636c6f7564666c6172652e636f6d",
+      "source": "zakky RU resilient",
+      "last_seen": "2026-12-02T13:53:47.221665+00:00"
+    },
+    "d8a41b76": {
+      "protocol": "mtproto",
+      "server": "176.117.107.149",
+      "port": 443,
+      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
+      "source": "aviamasters RU verified",
+      "last_seen": "2026-12-02T13:53:47.221662+00:00"
+    },
+    "8eb2dc7c": {
+      "protocol": "mtproto",
+      "server": "191.44.113.201",
+      "port": 443,
+      "secret": "eef4b4eaeceb1a9e4a9a6a962012cdb5fa7a6f6f6d2e7573",
+      "source": "dubblebyte handshake",
+      "last_seen": "2026-12-02T13:53:47.221659+00:00"
+    },
+    "a1add16a": {
+      "protocol": "mtproto",
+      "server": "172.65.119.133",
+      "port": 25565,
+      "secret": "ee104462821249bd7ac519130220c25d0963646e2e79656b74616e65742e636f6d",
+      "source": "tgmtproxy handshake",
+      "last_seen": "2026-12-02T13:53:47.221656+00:00"
+    },
+    "a963101b": {
+      "protocol": "mtproto",
+      "server": "redflag.yazaebalsyadelatproxy.cc",
+      "port": 443,
+      "secret": "7mnomdiexo4iDKF3VXMisn9yZWRmbGFnLnlhemFlYmFsc3lhZGVsYXRwcm94eS5jYw`",
+      "source": "Prihs RU curated",
+      "last_seen": "2026-12-02T13:53:47.221650+00:00"
+    },
+    "37f782b7": {
+      "protocol": "mtproto",
+      "server": "m.aysghfkzcxg.info",
+      "port": 8443,
+      "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
+      "source": "white-list",
+      "last_seen": "2026-12-02T13:53:47.221625+00:00"
+    },
     "4b4ae21a": {
       "protocol": "socks5",
       "server": "184.170.245.148",
@@ -44,14 +1689,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-01T16:06:21.356531+00:00"
-    },
-    "cc191561": {
-      "protocol": "mtproto",
-      "server": "proxy-ru.wearvpn.online",
-      "port": 443,
-      "secret": "ee095b4c07061fa18ae9374091be8a8c4e79616e6465782e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356528+00:00"
     },
     "c304a5e0": {
       "protocol": "mtproto",
@@ -117,14 +1754,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356512+00:00"
     },
-    "bda9ff74": {
-      "protocol": "mtproto",
-      "server": "167.86.100.17",
-      "port": 443,
-      "secret": "eee26c8002852c6d9c74ec17c8532d2dfb636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356510+00:00"
-    },
     "c752f1d5": {
       "protocol": "mtproto",
       "server": "co.uk.ge.pd.nt.k.e.78.44-207-58.ir",
@@ -189,22 +1818,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356492+00:00"
     },
-    "dd54d244": {
-      "protocol": "mtproto",
-      "server": "whatsyourname.laniva.ir",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356490+00:00"
-    },
-    "fbd322e2": {
-      "protocol": "mtproto",
-      "server": "sv3.hajhossein.observer",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356487+00:00"
-    },
     "8dbc9272": {
       "protocol": "mtproto",
       "server": "reboot.tikla.info",
@@ -220,14 +1833,6 @@
       "secret": "1603010200010001fc030386e24c3add",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356484+00:00"
-    },
-    "c20559e1": {
-      "protocol": "mtproto",
-      "server": "87.248.129.130",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356482+00:00"
     },
     "d27122c2": {
       "protocol": "mtproto",
@@ -245,62 +1850,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356477+00:00"
     },
-    "c4ae5c17": {
-      "protocol": "mtproto",
-      "server": "87.248.129.105",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356475+00:00"
-    },
-    "1c4b384b": {
-      "protocol": "mtproto",
-      "server": "31.220.78.13",
-      "port": 443,
-      "secret": "eeb7593091b2b69853cbc292c2e2084b80636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356473+00:00"
-    },
-    "7a694bcb": {
-      "protocol": "mtproto",
-      "server": "wood.kufrel.ir",
-      "port": 443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356471+00:00"
-    },
-    "16787160": {
-      "protocol": "mtproto",
-      "server": "2.27.12.116",
-      "port": 443,
-      "secret": "ee19130c695cf699d93f5a31ecf380d4426d742e736b6f746f62617a2e7275",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356468+00:00"
-    },
-    "c81d238d": {
-      "protocol": "mtproto",
-      "server": "77.73.135.166",
-      "port": 443,
-      "secret": "ee41ab28a235a527f950facce3193ad74e766b2e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356466+00:00"
-    },
-    "50de803b": {
-      "protocol": "mtproto",
-      "server": "112u.masi.ir.he6fhd.ru",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356464+00:00"
-    },
-    "d79b8082": {
-      "protocol": "mtproto",
-      "server": "87.248.129.47",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356462+00:00"
-    },
     "2775ff02": {
       "protocol": "mtproto",
       "server": "31.220.75.69",
@@ -309,14 +1858,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356460+00:00"
     },
-    "951e4ada": {
-      "protocol": "mtproto",
-      "server": "mizban-p.iaubpanel.info",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356458+00:00"
-    },
     "b80577e6": {
       "protocol": "mtproto",
       "server": "javar10.ir",
@@ -324,14 +1865,6 @@
       "secret": "ee5f7ce28a2c4816c6c923dfd4d5630e01746f726f6263686573686f2e636f2e756b",
       "source": "tgmtproxy handshake",
       "last_seen": "2026-12-01T16:06:21.356456+00:00"
-    },
-    "60391fd2": {
-      "protocol": "mtproto",
-      "server": "82.208.21.114",
-      "port": 443,
-      "secret": "ee5bd447d48aa948351cd8c6a85f7a7507636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356455+00:00"
     },
     "9d1e6708": {
       "protocol": "mtproto",
@@ -365,38 +1898,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356447+00:00"
     },
-    "a66c358e": {
-      "protocol": "mtproto",
-      "server": "akenai.tg",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356444+00:00"
-    },
-    "392da85f": {
-      "protocol": "mtproto",
-      "server": "46.224.220.150",
-      "port": 443,
-      "secret": "eedfc04a3770990789e814bb9d3aa32eb57777772e6d6963726f736f66742e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356442+00:00"
-    },
-    "7cf86a59": {
-      "protocol": "mtproto",
-      "server": "jy7nf.ir.meli-n13.info",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356440+00:00"
-    },
-    "b500a2b4": {
-      "protocol": "mtproto",
-      "server": "s.rkn.tg",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356438+00:00"
-    },
     "81658d25": {
       "protocol": "mtproto",
       "server": "194.163.171.96",
@@ -404,14 +1905,6 @@
       "secret": "ee3d7bf0e971d77085537fb81feae0df01636c6f7564666c6172652e636f6d",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356435+00:00"
-    },
-    "a63c8734": {
-      "protocol": "mtproto",
-      "server": "dastan.sarnevesht.space",
-      "port": 443,
-      "secret": "10400103324995b07c030386e886e7f1",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356434+00:00"
     },
     "b1d2764b": {
       "protocol": "mtproto",
@@ -429,54 +1922,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356429+00:00"
     },
-    "9d0f1e04": {
-      "protocol": "mtproto",
-      "server": "lok1atomi.pr.deampro.pw",
-      "port": 443,
-      "secret": "ee85e36b1fea9add1b2b9de8996259df0f662d70312d733031352d3934356139666164653832312d3162623736356263333438612e6c6f6b3161746f6d692e70722e6465616d70726f2e7077",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356427+00:00"
-    },
-    "b83c0bc6": {
-      "protocol": "mtproto",
-      "server": "i-love-cu.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356425+00:00"
-    },
-    "b5c96f42": {
-      "protocol": "mtproto",
-      "server": "2.26.98.208",
-      "port": 443,
-      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356422+00:00"
-    },
-    "31c6df47": {
-      "protocol": "mtproto",
-      "server": "tg3.rebirthconnect.com",
-      "port": 443,
-      "secret": "eefa363bb56fadd55d91a88924745ae54e7467332e72656269727468636f6e6e6563742e636f6d",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356420+00:00"
-    },
-    "c7646e7a": {
-      "protocol": "mtproto",
-      "server": "0xb00b5.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356418+00:00"
-    },
-    "19acd9d8": {
-      "protocol": "mtproto",
-      "server": "95.111.234.50",
-      "port": 443,
-      "secret": "ee349a239357a92e695d3fa1af04bf3e2c636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356416+00:00"
-    },
     "3b46b30e": {
       "protocol": "mtproto",
       "server": "91.98.97.225",
@@ -484,14 +1929,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356414+00:00"
-    },
-    "95819f57": {
-      "protocol": "mtproto",
-      "server": "i-love-femboys.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356412+00:00"
     },
     "d7a14bf8": {
       "protocol": "mtproto",
@@ -501,54 +1938,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356410+00:00"
     },
-    "c1c74898": {
-      "protocol": "mtproto",
-      "server": "65.109.244.5",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356408+00:00"
-    },
-    "f1d86382": {
-      "protocol": "mtproto",
-      "server": "exp.proxy.digitalresistance.dog",
-      "port": 443,
-      "secret": "eed41d8cd98f00b204e9800998ecf8322e7777772e676f6f676c652e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356405+00:00"
-    },
-    "22f15cc4": {
-      "protocol": "mtproto",
-      "server": "2.26.98.206",
-      "port": 443,
-      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356403+00:00"
-    },
-    "ced9baa5": {
-      "protocol": "mtproto",
-      "server": "web-ir.4allbest.shop",
-      "port": 443,
-      "secret": "00000000000000000000000000000000",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356401+00:00"
-    },
-    "eecedf78": {
-      "protocol": "mtproto",
-      "server": "who-are-you.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356399+00:00"
-    },
-    "51b5b8ac": {
-      "protocol": "mtproto",
-      "server": "31.220.77.123",
-      "port": 443,
-      "secret": "eedac749bb24f965a81b697e1418be00f2636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356397+00:00"
-    },
     "6a88148a": {
       "protocol": "mtproto",
       "server": "dpi.esantion.info",
@@ -556,22 +1945,6 @@
       "secret": "00000000000000000000000000000000",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356395+00:00"
-    },
-    "cabc7e0c": {
-      "protocol": "mtproto",
-      "server": "grin-idle.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356393+00:00"
-    },
-    "e3d8e1f1": {
-      "protocol": "mtproto",
-      "server": "88.99.194.177",
-      "port": 443,
-      "secret": "ee7d1689af98d5e4d8f6caa0ed19d737b662726f7773696e672e79616e6465782e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356391+00:00"
     },
     "7335f841": {
       "protocol": "mtproto",
@@ -581,94 +1954,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356389+00:00"
     },
-    "462d48f1": {
-      "protocol": "mtproto",
-      "server": "owner-explain.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356387+00:00"
-    },
-    "ddcf8bad": {
-      "protocol": "mtproto",
-      "server": "2.26.98.222",
-      "port": 443,
-      "secret": "ee3f354f86e59e2c166c83031772d92d6379612e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356385+00:00"
-    },
-    "d26c7b41": {
-      "protocol": "mtproto",
-      "server": "cdn.divpal.com",
-      "port": 8443,
-      "secret": "dd71889eb517157210d61df330a5f11d95",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356382+00:00"
-    },
-    "fb7b5c23": {
-      "protocol": "mtproto",
-      "server": "y0u-found-a-way-ou7-of-gorphosts-lockd0wn.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356380+00:00"
-    },
-    "92029725": {
-      "protocol": "mtproto",
-      "server": "95.111.246.113",
-      "port": 443,
-      "secret": "ee5c00289ce1b8653231f033e307807741636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356378+00:00"
-    },
-    "a001163a": {
-      "protocol": "mtproto",
-      "server": "5.222.31.158",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356376+00:00"
-    },
-    "5fa687c8": {
-      "protocol": "mtproto",
-      "server": "calcium-credit.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356374+00:00"
-    },
-    "628a5afe": {
-      "protocol": "mtproto",
-      "server": "89.34.230.23",
-      "port": 443,
-      "secret": "ee71fe479cbecef04a10072a5c551ccee0666173746573742e6d796d6e622e6972",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356372+00:00"
-    },
-    "5c560592": {
-      "protocol": "mtproto",
-      "server": "5.222.9.115",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356370+00:00"
-    },
-    "b92ebe51": {
-      "protocol": "mtproto",
-      "server": "pinklove.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356368+00:00"
-    },
-    "22f127d0": {
-      "protocol": "mtproto",
-      "server": "t1.lava-pro.ru",
-      "port": 443,
-      "secret": "eeee8a146043897a2cc8789f98227f3ae774312e6c6176612d70726f2e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356366+00:00"
-    },
     "c3d7beb6": {
       "protocol": "mtproto",
       "server": "5.222.31.55",
@@ -677,46 +1962,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356364+00:00"
     },
-    "fce470ce": {
-      "protocol": "mtproto",
-      "server": "ctfd-is-shit.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356362+00:00"
-    },
-    "e6e94f00": {
-      "protocol": "mtproto",
-      "server": "2.27.59.225",
-      "port": 443,
-      "secret": "eebe232d8569992025370b3fd21684a9576c696e6b2e6d61782e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356360+00:00"
-    },
-    "bb80fbb9": {
-      "protocol": "mtproto",
-      "server": "5.222.28.85",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356358+00:00"
-    },
-    "225d2665": {
-      "protocol": "mtproto",
-      "server": "espress0-macch1ato-p0r-favor3.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356356+00:00"
-    },
-    "30f0e879": {
-      "protocol": "mtproto",
-      "server": "144.91.121.19",
-      "port": 443,
-      "secret": "ee54ce9cd90f33ee193591f8583b823ea9636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356354+00:00"
-    },
     "7ddd4aaf": {
       "protocol": "mtproto",
       "server": "5.222.1.7",
@@ -724,14 +1969,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356352+00:00"
-    },
-    "074bb074": {
-      "protocol": "mtproto",
-      "server": "cover-acid.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356350+00:00"
     },
     "f5625dc3": {
       "protocol": "mtproto",
@@ -749,62 +1986,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356345+00:00"
     },
-    "8ad7d874": {
-      "protocol": "mtproto",
-      "server": "focus-ultimate.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356343+00:00"
-    },
-    "678d31b4": {
-      "protocol": "mtproto",
-      "server": "31.220.78.93",
-      "port": 443,
-      "secret": "ee5fcec9b1bf68764858dcb930f393ee72636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356341+00:00"
-    },
-    "c85b558e": {
-      "protocol": "mtproto",
-      "server": "tg.getrocket.me",
-      "port": 443,
-      "secret": "eef84b5bf22712eba2c12b8c0582237add74672e676574726f636b65742e6d65",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356339+00:00"
-    },
-    "cd1734c4": {
-      "protocol": "mtproto",
-      "server": "m4in-fr4mes-are-comp1ex-but-cut3.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356337+00:00"
-    },
-    "53bfe488": {
-      "protocol": "mtproto",
-      "server": "194.163.167.213",
-      "port": 443,
-      "secret": "ee316df12aa93e4b3b96a782d5b9112a05636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356335+00:00"
-    },
-    "75d551ff": {
-      "protocol": "mtproto",
-      "server": "5.222.28.90",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356333+00:00"
-    },
-    "155182c4": {
-      "protocol": "mtproto",
-      "server": "5hu7-up-4nd-sell-me-mor3-th353-chocol47e5.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356331+00:00"
-    },
     "ace783eb": {
       "protocol": "mtproto",
       "server": "dl3.soft98.net",
@@ -813,30 +1994,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356329+00:00"
     },
-    "43603618": {
-      "protocol": "mtproto",
-      "server": "5.222.17.103",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356327+00:00"
-    },
-    "6c80a29c": {
-      "protocol": "mtproto",
-      "server": "skill-issue.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356324+00:00"
-    },
-    "8c284775": {
-      "protocol": "mtproto",
-      "server": "87.58.201.189",
-      "port": 443,
-      "secret": "ee1caa97e5002aec0421f8c5b04a53c0e37362657262616e6b2e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356323+00:00"
-    },
     "e752cb3b": {
       "protocol": "mtproto",
       "server": "95.217.193.214",
@@ -844,14 +2001,6 @@
       "secret": "dd79e7010200010007f0030386e24c3add",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356320+00:00"
-    },
-    "1a0d7dc6": {
-      "protocol": "mtproto",
-      "server": "i-love-boobs.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356318+00:00"
     },
     "9fc051c7": {
       "protocol": "mtproto",
@@ -869,14 +2018,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356314+00:00"
     },
-    "af8761c3": {
-      "protocol": "mtproto",
-      "server": "darkdept.store",
-      "port": 8443,
-      "secret": "ee4cdc677c2048afa846136f4a70c05e827777772e6461726b646570742e73746f7265",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356312+00:00"
-    },
     "7c533bcb": {
       "protocol": "mtproto",
       "server": "94.103.1.226",
@@ -893,22 +2034,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356307+00:00"
     },
-    "20135a2c": {
-      "protocol": "mtproto",
-      "server": "i-love-hse.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356305+00:00"
-    },
-    "0ab1eb8c": {
-      "protocol": "mtproto",
-      "server": "194.163.176.31",
-      "port": 443,
-      "secret": "ee5ef4c4585425038d6a4cdad33fb89980636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356303+00:00"
-    },
     "8aebe784": {
       "protocol": "mtproto",
       "server": "5.222.18.169",
@@ -916,22 +2041,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356301+00:00"
-    },
-    "dab64aa5": {
-      "protocol": "mtproto",
-      "server": "believe-gravity.top",
-      "port": 853,
-      "secret": "ee54ce330e4690cc297d2b031ff3f288b06d742e616b656e61692e636c69636b",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356299+00:00"
-    },
-    "bca6f3e5": {
-      "protocol": "mtproto",
-      "server": "104.105.18.26",
-      "port": 443,
-      "secret": "ee3a4c2b816be46f6a0decf43209106a307777772e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356297+00:00"
     },
     "1ce6a7ed": {
       "protocol": "mtproto",
@@ -941,46 +2050,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356294+00:00"
     },
-    "2705e1ef": {
-      "protocol": "mtproto",
-      "server": "ams2.tlgfast.com",
-      "port": 443,
-      "secret": "ee2a4905e52c0b5fa1b009ec835de0e9b6616d73322e746c67666173742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356293+00:00"
-    },
-    "feeb1082": {
-      "protocol": "mtproto",
-      "server": "173.249.42.146",
-      "port": 443,
-      "secret": "ee9c358bfbf24551ff7bb4a7f2c33bc298636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356291+00:00"
-    },
-    "90ed6e20": {
-      "protocol": "mtproto",
-      "server": "5.222.28.84",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356289+00:00"
-    },
-    "210709c0": {
-      "protocol": "mtproto",
-      "server": "95.179.255.101",
-      "port": 443,
-      "secret": "ee7a6047adf345e77b0fcb75c92485211a7777772e6d6f7a696c6c612e6f7267",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356287+00:00"
-    },
-    "9132d6b6": {
-      "protocol": "mtproto",
-      "server": "194.163.165.73",
-      "port": 443,
-      "secret": "ee5b0d176070681ea5d49184d258f65601636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356285+00:00"
-    },
     "a9396c2c": {
       "protocol": "mtproto",
       "server": "91.107.155.20",
@@ -988,14 +2057,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356283+00:00"
-    },
-    "2ffc558c": {
-      "protocol": "mtproto",
-      "server": "45.67.217.181",
-      "port": 443,
-      "secret": "ee3b9d9072bf6fde24084b8f73fc2a13c97777772e636c6f7564666c6172652e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356281+00:00"
     },
     "ce8d2db0": {
       "protocol": "mtproto",
@@ -1013,14 +2074,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356276+00:00"
     },
-    "039c314b": {
-      "protocol": "mtproto",
-      "server": "177.202.67.229",
-      "port": 443,
-      "secret": "ee59e09347d9a61afe7dfaa53d46d55bfd646576656c6f7065722e6e76696469612e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356274+00:00"
-    },
     "7597dc61": {
       "protocol": "mtproto",
       "server": "neobhod.noblok.org",
@@ -1036,22 +2089,6 @@
       "secret": "104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356270+00:00"
-    },
-    "14da3cee": {
-      "protocol": "mtproto",
-      "server": "194.146.12.253",
-      "port": 8443,
-      "secret": "ee4cdc677c2048afa846136f4a70c05e827777772e6461726b646570742e73746f7265",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356268+00:00"
-    },
-    "b3e8854c": {
-      "protocol": "mtproto",
-      "server": "45.38.23.169",
-      "port": 443,
-      "secret": "eee2970b9a0d34e958110ee25e8bc8378d6d61696c2e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356266+00:00"
     },
     "2e63d277": {
       "protocol": "mtproto",
@@ -1069,14 +2106,6 @@
       "source": "tgmtproxy handshake",
       "last_seen": "2026-12-01T16:06:21.356262+00:00"
     },
-    "c0617f18": {
-      "protocol": "mtproto",
-      "server": "78.17.71.42",
-      "port": 443,
-      "secret": "eeec75b855ebcc01c982f3e013af8ed92a7777772e79616e6465782e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356260+00:00"
-    },
     "20462a57": {
       "protocol": "mtproto",
       "server": "178.105.251.103",
@@ -1084,14 +2113,6 @@
       "secret": "dd79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356258+00:00"
-    },
-    "c682d48c": {
-      "protocol": "mtproto",
-      "server": "87.248.129.99",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356256+00:00"
     },
     "9a218f64": {
       "protocol": "mtproto",
@@ -1109,46 +2130,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356251+00:00"
     },
-    "6cdd2abf": {
-      "protocol": "mtproto",
-      "server": "t.meow-network.com",
-      "port": 443,
-      "secret": "ee5622e11fff3e49bcc85280197a6106b5742e6d656f772d6e6574776f726b2e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356249+00:00"
-    },
-    "9286ec74": {
-      "protocol": "mtproto",
-      "server": "141.94.158.18",
-      "port": 443,
-      "secret": "eec37763c83384df9e52d8681b81b525557777772e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356247+00:00"
-    },
-    "a679071b": {
-      "protocol": "mtproto",
-      "server": "217.144.187.230",
-      "port": 443,
-      "secret": "ee68ae8284982465dfcb198342d01cdedb6f7a6f6e2e7275",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356245+00:00"
-    },
-    "050d8cbe": {
-      "protocol": "mtproto",
-      "server": "mtproto.online",
-      "port": 443,
-      "secret": "ee139e0ee36150c1ea3bf299796586b5457777772e7674622e7275",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356242+00:00"
-    },
-    "0b843c39": {
-      "protocol": "mtproto",
-      "server": "85.90.244.164",
-      "port": 443,
-      "secret": "eed5026c2375e5afa5174552eb8199edbe7777772e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356240+00:00"
-    },
     "1d65c24e": {
       "protocol": "mtproto",
       "server": "46.62.224.5",
@@ -1156,46 +2137,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356237+00:00"
-    },
-    "2e0902e3": {
-      "protocol": "mtproto",
-      "server": "87.248.129.135",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356235+00:00"
-    },
-    "f234a72e": {
-      "protocol": "mtproto",
-      "server": "50.7.41.162",
-      "port": 443,
-      "secret": "ee011808bcccfd224644ca7f231846a7d46d61782e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356233+00:00"
-    },
-    "e746a8f2": {
-      "protocol": "mtproto",
-      "server": "2.27.42.65",
-      "port": 443,
-      "secret": "eef71bc22c81b68c59a26beabda30e4315706c617932676f2e636c6f7564",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356230+00:00"
-    },
-    "30e23b7e": {
-      "protocol": "mtproto",
-      "server": "87.248.129.195",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356228+00:00"
-    },
-    "0e748f33": {
-      "protocol": "mtproto",
-      "server": "93.185.167.212",
-      "port": 443,
-      "secret": "ee1c88677acf461e09e68f4ff0cef5724a617669746f2e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356225+00:00"
     },
     "02af2e7e": {
       "protocol": "mtproto",
@@ -1213,14 +2154,6 @@
       "source": "tgmtproxy handshake",
       "last_seen": "2026-12-01T16:06:21.356221+00:00"
     },
-    "7ffb45fa": {
-      "protocol": "mtproto",
-      "server": "213.182.213.250",
-      "port": 443,
-      "secret": "eedd0d34d34d34d34d34d34d34d34d34d3636861746770742e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356219+00:00"
-    },
     "31a9dd9c": {
       "protocol": "mtproto",
       "server": "87.248.144.18",
@@ -1228,30 +2161,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356217+00:00"
-    },
-    "65b7e9e5": {
-      "protocol": "mtproto",
-      "server": "87.248.129.216",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356215+00:00"
-    },
-    "f500925e": {
-      "protocol": "mtproto",
-      "server": "37.203.37.12",
-      "port": 443,
-      "secret": "ee101010ff0f480653fffffff5006e2e696d656469612e737465616d706f77657265642e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356213+00:00"
-    },
-    "b41dc59f": {
-      "protocol": "mtproto",
-      "server": "87.248.144.253",
-      "port": 2096,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356211+00:00"
     },
     "17c3917c": {
       "protocol": "mtproto",
@@ -1261,14 +2170,6 @@
       "source": "tgmtproxy handshake",
       "last_seen": "2026-12-01T16:06:21.356208+00:00"
     },
-    "f9b435f0": {
-      "protocol": "mtproto",
-      "server": "108.181.122.255",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add63646e2e79656b74616e65742e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356206+00:00"
-    },
     "7dd3dddd": {
       "protocol": "mtproto",
       "server": "87.248.144.252",
@@ -1276,22 +2177,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356204+00:00"
-    },
-    "a94d3dcb": {
-      "protocol": "mtproto",
-      "server": "87.248.129.190",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356202+00:00"
-    },
-    "031dd541": {
-      "protocol": "mtproto",
-      "server": "150.230.124.161",
-      "port": 443,
-      "secret": "ee99b282cc5e627c76312e9a8bdb9d09787777772e727562696b612e6972",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356201+00:00"
     },
     "b62c2a44": {
       "protocol": "mtproto",
@@ -1301,22 +2186,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356198+00:00"
     },
-    "40f9b42c": {
-      "protocol": "mtproto",
-      "server": "87.248.129.196",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356196+00:00"
-    },
-    "ca26d69d": {
-      "protocol": "mtproto",
-      "server": "209.127.228.162",
-      "port": 443,
-      "secret": "ee32b920dffb51643028e2f6b878d4eac16170706c652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356194+00:00"
-    },
     "4c229b5d": {
       "protocol": "mtproto",
       "server": "87.248.144.254",
@@ -1324,22 +2193,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356191+00:00"
-    },
-    "c6973d51": {
-      "protocol": "mtproto",
-      "server": "87.248.129.186",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356189+00:00"
-    },
-    "a7a52f13": {
-      "protocol": "mtproto",
-      "server": "72.56.78.99",
-      "port": 443,
-      "secret": "eea1b303bada01b81e3f48d38511e95e9031632e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356187+00:00"
     },
     "9628042b": {
       "protocol": "mtproto",
@@ -1349,22 +2202,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356184+00:00"
     },
-    "9a96f755": {
-      "protocol": "mtproto",
-      "server": "87.248.129.221",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356182+00:00"
-    },
-    "4c84dae6": {
-      "protocol": "mtproto",
-      "server": "95.182.114.239",
-      "port": 443,
-      "secret": "eeeb07bebf3a073e4c4bb4d5a19ca676ee7777772e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356180+00:00"
-    },
     "417d3056": {
       "protocol": "mtproto",
       "server": "87.248.144.49",
@@ -1372,22 +2209,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356178+00:00"
-    },
-    "988239d5": {
-      "protocol": "mtproto",
-      "server": "max.kimt.click",
-      "port": 443,
-      "secret": "ee1b153cf06dbd43c6085c359a6702eb936d61782e6b696d742e636c69636b",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-12-01T16:06:21.356175+00:00"
-    },
-    "6d22f467": {
-      "protocol": "mtproto",
-      "server": "87.248.129.201",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356173+00:00"
     },
     "2cdf4dd2": {
       "protocol": "mtproto",
@@ -1421,14 +2242,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-01T16:06:21.356164+00:00"
     },
-    "dc9e5477": {
-      "protocol": "mtproto",
-      "server": "190.2.144.63",
-      "port": 443,
-      "secret": "eea3c15217ac9f487f3a9c2a1cab661ebb7777772e676f6f676c652e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356162+00:00"
-    },
     "7023aaf5": {
       "protocol": "mtproto",
       "server": "predator-artist.top",
@@ -1437,14 +2250,6 @@
       "source": "Prihs RU curated",
       "last_seen": "2026-12-01T16:06:21.356160+00:00"
     },
-    "72702d21": {
-      "protocol": "mtproto",
-      "server": "169.197.142.225",
-      "port": 443,
-      "secret": "ee32b920dffb51643028e2f6b878d4eac164697661722e6972",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356157+00:00"
-    },
     "a95b15f2": {
       "protocol": "mtproto",
       "server": "a2.callofdutyc.com",
@@ -1452,30 +2257,6 @@
       "secret": "df9cb1eb497ea0e49d3b1af2cb774e6d",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-01T16:06:21.356155+00:00"
-    },
-    "75923f96": {
-      "protocol": "mtproto",
-      "server": "as.mkim.click",
-      "port": 443,
-      "secret": "ee2dfa3526fc70b7abd7a09eade6ccea1f61732e6d6b696d2e636c69636b",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-12-01T16:06:21.356153+00:00"
-    },
-    "9e9d3dc8": {
-      "protocol": "mtproto",
-      "server": "37.114.37.93",
-      "port": 443,
-      "secret": "ee100bf723c989ac93cf96a44e108fe87e6769746875622e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356151+00:00"
-    },
-    "080c4c5d": {
-      "protocol": "mtproto",
-      "server": "akenai.top",
-      "port": 853,
-      "secret": "7lTOMw5GkMwpfSsDH_PyiLBtdC5ha2VuYWkuY2xpY2s)",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-12-01T16:06:21.356148+00:00"
     },
     "815f13b1": {
       "protocol": "mtproto",
@@ -1517,14 +2298,6 @@
       "source": "Prihs RU curated",
       "last_seen": "2026-12-01T16:06:21.356137+00:00"
     },
-    "c1a7988a": {
-      "protocol": "mtproto",
-      "server": "172.65.186.19",
-      "port": 443,
-      "secret": "ee09db815a6d82a31fda76f872230c69d7706b676275696c642e6f7267",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356134+00:00"
-    },
     "6e22433f": {
       "protocol": "mtproto",
       "server": "91.234.147.30",
@@ -1541,14 +2314,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-01T16:06:21.356130+00:00"
     },
-    "84cdedd3": {
-      "protocol": "mtproto",
-      "server": "85.17.89.193",
-      "port": 443,
-      "secret": "ee76f6583e6b509d946c56287a9ca59dc362726f7773696e672e79616e6465782e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356128+00:00"
-    },
     "50a674b5": {
       "protocol": "mtproto",
       "server": "redflag.yazaebalsyadelatproxy.uk",
@@ -1556,14 +2321,6 @@
       "secret": "7mnomdiexo4iDKF3VXMisn9yZWRmbGFnLnlhemFlYmFsc3lhZGVsYXRwcm94eS5jYw)",
       "source": "Prihs RU curated",
       "last_seen": "2026-12-01T16:06:21.356125+00:00"
-    },
-    "1d21d8e0": {
-      "protocol": "mtproto",
-      "server": "5.78.77.99",
-      "port": 443,
-      "secret": "ee00000000000000000000000000000000616e6e6173682e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356123+00:00"
     },
     "9b589a74": {
       "protocol": "mtproto",
@@ -1581,14 +2338,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-01T16:06:21.356118+00:00"
     },
-    "2f49369f": {
-      "protocol": "mtproto",
-      "server": "185.214.101.204",
-      "port": 8443,
-      "secret": "ee4a5fca6f70a8d6f40d48660c7ab8f16c7777772e636c6f7564666c6172652e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356115+00:00"
-    },
     "76b88ad2": {
       "protocol": "mtproto",
       "server": "redflag.yazaebalsyadelatproxy.co.uk",
@@ -1596,14 +2345,6 @@
       "secret": "7mnomdiexo4iDKF3VXMisn9yZWRmbGFnLnlhemFlYmFsc3lhZGVsYXRwcm94eS5jYw`",
       "source": "Prihs RU curated",
       "last_seen": "2026-12-01T16:06:21.356113+00:00"
-    },
-    "3649f221": {
-      "protocol": "mtproto",
-      "server": "172.65.234.91",
-      "port": 443,
-      "secret": "ee79e344818749bd7ac519130220c25d0973706565642e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356111+00:00"
     },
     "8ecd8dde": {
       "protocol": "mtproto",
@@ -1621,14 +2362,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-01T16:06:21.356105+00:00"
     },
-    "a1add16a": {
-      "protocol": "mtproto",
-      "server": "172.65.119.133",
-      "port": 25565,
-      "secret": "ee104462821249bd7ac519130220c25d0963646e2e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-01T16:06:21.356101+00:00"
-    },
     "aaffccb1": {
       "protocol": "mtproto",
       "server": "edge.tidalcache.com",
@@ -1636,14 +2369,6 @@
       "secret": "7lyJqyAmbOdZ-WoHRbY9fN9lZGdlLnRpZGFsY2FjaGUuY29t)",
       "source": "Prihs RU curated",
       "last_seen": "2026-12-01T16:06:21.356097+00:00"
-    },
-    "37f782b7": {
-      "protocol": "mtproto",
-      "server": "m.aysghfkzcxg.info",
-      "port": 8443,
-      "secret": "eeNEgYdJvXrFGRMCIMJdCQ",
-      "source": "white-list",
-      "last_seen": "2026-12-01T16:06:21.356067+00:00"
     },
     "2e427fe5": {
       "protocol": "socks5",
@@ -1730,14 +2455,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.625121+00:00"
     },
-    "e7762a60": {
-      "protocol": "mtproto",
-      "server": "89.117.63.176",
-      "port": 443,
-      "secret": "ee4e3346cfb87699c595c051b55e3705d2636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.625119+00:00"
-    },
     "c4abf98f": {
       "protocol": "mtproto",
       "server": "65.109.218.46",
@@ -1786,14 +2503,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.625102+00:00"
     },
-    "99eba911": {
-      "protocol": "mtproto",
-      "server": "lynette.myrka.digital",
-      "port": 443,
-      "secret": "ee54701e1686de96a44721501a7bee9e4c6c796e657474652e6d79726b612e6469676974616c",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-30T23:25:05.625100+00:00"
-    },
     "0009f2fa": {
       "protocol": "mtproto",
       "server": "iprange.mipysq.ir",
@@ -1809,14 +2518,6 @@
       "secret": "eed80703ad02e82988a4b6b4d437fe2c9c76616c656e6b692e6b656d65726f766f2e6f6e6c696e65",
       "source": "tgmtproxy handshake",
       "last_seen": "2026-11-30T23:25:05.625094+00:00"
-    },
-    "3510f6c9": {
-      "protocol": "mtproto",
-      "server": "www.firoeeni.info",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c8dd09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.625090+00:00"
     },
     "01bdd403": {
       "protocol": "mtproto",
@@ -1858,14 +2559,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.625061+00:00"
     },
-    "a007938b": {
-      "protocol": "mtproto",
-      "server": "144.91.103.128",
-      "port": 443,
-      "secret": "eeaa903e37383f45634680557033e5bd71636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.625057+00:00"
-    },
     "e4ec2aa0": {
       "protocol": "mtproto",
       "server": "pulse.driftquill.click",
@@ -1906,14 +2599,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.625038+00:00"
     },
-    "2f237f29": {
-      "protocol": "mtproto",
-      "server": "155.133.23.254",
-      "port": 443,
-      "secret": "eee8277a17e556102934f361d7ca7fc87e636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.625027+00:00"
-    },
     "f0a9a68d": {
       "protocol": "mtproto",
       "server": "3621.mmd1.meli-n12.info",
@@ -1930,14 +2615,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.625020+00:00"
     },
-    "34b090e4": {
-      "protocol": "mtproto",
-      "server": "31.220.73.93",
-      "port": 443,
-      "secret": "eefd4d1b6a40aef75802cb6569f0615e11636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.625016+00:00"
-    },
     "631b908c": {
       "protocol": "mtproto",
       "server": "144.91.118.127",
@@ -1945,38 +2622,6 @@
       "secret": "eed3d0797e6033939e7fae7f095c307991636c6f7564666c6172652e636f6d",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-30T23:25:05.625005+00:00"
-    },
-    "b70c86c8": {
-      "protocol": "mtproto",
-      "server": "31.220.76.169",
-      "port": 443,
-      "secret": "eedb527145eb548da774b24e6c11d02021636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.624998+00:00"
-    },
-    "a309a516": {
-      "protocol": "mtproto",
-      "server": "5.222.26.56",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624996+00:00"
-    },
-    "20525785": {
-      "protocol": "mtproto",
-      "server": "65.109.11.103",
-      "port": 443,
-      "secret": "dda67cd6add6276704167526bdea169979",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624978+00:00"
-    },
-    "b567959d": {
-      "protocol": "mtproto",
-      "server": "150.241.70.0",
-      "port": 443,
-      "secret": "eefd4933b3863b668128a246b6cb2249016170692d6d6170732e79616e6465782e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.624974+00:00"
     },
     "065390bb": {
       "protocol": "mtproto",
@@ -1986,30 +2631,6 @@
       "source": "tgmtproxy handshake",
       "last_seen": "2026-11-30T23:25:05.624965+00:00"
     },
-    "745de70b": {
-      "protocol": "mtproto",
-      "server": "31.220.72.224",
-      "port": 443,
-      "secret": "eea53322ad1baa135a8fcc2d5d6bff6e3a636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.624963+00:00"
-    },
-    "256b9324": {
-      "protocol": "mtproto",
-      "server": "5.222.28.41",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624961+00:00"
-    },
-    "7b66fb2d": {
-      "protocol": "mtproto",
-      "server": "65.109.98.231",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624955+00:00"
-    },
     "3646b767": {
       "protocol": "mtproto",
       "server": "173.212.245.154",
@@ -2018,14 +2639,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-11-30T23:25:05.624951+00:00"
     },
-    "0d8f1aa1": {
-      "protocol": "mtproto",
-      "server": "5.222.20.63",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624949+00:00"
-    },
     "e2ceca84": {
       "protocol": "mtproto",
       "server": "5.222.20.81",
@@ -2033,14 +2646,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.624943+00:00"
-    },
-    "58b5f456": {
-      "protocol": "mtproto",
-      "server": "31.220.77.172",
-      "port": 443,
-      "secret": "eec42425e9d0f27562ec958ced3cde9c3b636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.624939+00:00"
     },
     "f1a94651": {
       "protocol": "mtproto",
@@ -2066,14 +2671,6 @@
       "source": "tgmtproxy handshake",
       "last_seen": "2026-11-30T23:25:05.624916+00:00"
     },
-    "47966f05": {
-      "protocol": "mtproto",
-      "server": "45.150.110.32",
-      "port": 443,
-      "secret": "ee1c88677acf461e09e68f4ff0cef5724a617669746f2e7275",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T23:25:05.624914+00:00"
-    },
     "cf186617": {
       "protocol": "mtproto",
       "server": "91.107.140.144",
@@ -2089,14 +2686,6 @@
       "secret": "eec11798ab008831b474066c9e1ebf5c997777772e78352e7275",
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.624907+00:00"
-    },
-    "168454bc": {
-      "protocol": "mtproto",
-      "server": "87.248.129.16",
-      "port": 8443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-30T23:25:05.624902+00:00"
     },
     "61fc309b": {
       "protocol": "mtproto",
@@ -2121,14 +2710,6 @@
       "secret": "ee35d87063e1b8943e00b55e945e0c7dad7777772e636c6f7564666c6172652e636f6d",
       "source": "tgmtproxy handshake",
       "last_seen": "2026-11-30T23:25:05.624895+00:00"
-    },
-    "021a0210": {
-      "protocol": "mtproto",
-      "server": "87.248.144.249",
-      "port": 2096,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624882+00:00"
     },
     "89d2752f": {
       "protocol": "mtproto",
@@ -2234,22 +2815,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-11-30T23:25:05.624831+00:00"
     },
-    "391ac224": {
-      "protocol": "mtproto",
-      "server": "2.26.7.252",
-      "port": 443,
-      "secret": "eeb747920e217dbcbb7aa533b7278bf02f706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T23:25:05.624823+00:00"
-    },
-    "07176215": {
-      "protocol": "mtproto",
-      "server": "49.12.211.210",
-      "port": 443,
-      "secret": "dd79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624817+00:00"
-    },
     "c60c0b45": {
       "protocol": "mtproto",
       "server": "rose.paperteapot.com",
@@ -2266,22 +2831,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-11-30T23:25:05.624807+00:00"
     },
-    "0d63548a": {
-      "protocol": "mtproto",
-      "server": "194.120.230.37",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T23:25:05.624800+00:00"
-    },
-    "2cea9043": {
-      "protocol": "mtproto",
-      "server": "edge.turboass.live",
-      "port": 443,
-      "secret": "7lERb0AYorPfyb2ihsUq_p9lZGdlLnR1cmJvYXNzLmxpdmU`",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-11-30T23:25:05.624794+00:00"
-    },
     "460bd431": {
       "protocol": "mtproto",
       "server": "redflag.yazaebalsyadelatproxy.uk",
@@ -2289,14 +2838,6 @@
       "secret": "7mnomdiexo4iDKF3VXMisn9yZWRmbGFnLnlhemFlYmFsc3lhZGVsYXRwcm94eS5jYw`",
       "source": "Prihs RU curated",
       "last_seen": "2026-11-30T23:25:05.624783+00:00"
-    },
-    "8eb2dc7c": {
-      "protocol": "mtproto",
-      "server": "191.44.113.201",
-      "port": 443,
-      "secret": "eef4b4eaeceb1a9e4a9a6a962012cdb5fa7a6f6f6d2e7573",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T23:25:05.624767+00:00"
     },
     "d4a8fc98": {
       "protocol": "mtproto",
@@ -2314,14 +2855,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.624748+00:00"
     },
-    "63639525": {
-      "protocol": "mtproto",
-      "server": "edge.tidalcache.com",
-      "port": 443,
-      "secret": "7lyJqyAmbOdZ-WoHRbY9fN9lZGdlLnRpZGFsY2FjaGUuY29t`",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-11-30T23:25:05.624741+00:00"
-    },
     "3ffb22c9": {
       "protocol": "mtproto",
       "server": "a.red-eyes.co.uk",
@@ -2337,23 +2870,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T23:25:05.624737+00:00"
-    },
-    "bf023f17": {
-      "protocol": "mtproto",
-      "server": "shared2.ddproxy.xyz",
-      "port": 443,
-      "secret": "7t3d3d3d3d3d3d3d3d3d3d1tLmJlYm9vLnJ1`",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-11-30T23:25:05.624726+00:00"
-    },
-    "7be2d902": {
-      "protocol": "socks5",
-      "server": "192.252.211.193",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-11-30T08:34:33.486068+00:00"
     },
     "2022ea51": {
       "protocol": "socks5",
@@ -2567,14 +3083,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T08:34:33.485939+00:00"
     },
-    "4176ff17": {
-      "protocol": "mtproto",
-      "server": "teledomen.lol",
-      "port": 443,
-      "secret": "ee47865459ee8e60d17b7374b5c7b53d086d6170792e636f6d",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T08:34:33.485921+00:00"
-    },
     "bec2f08c": {
       "protocol": "mtproto",
       "server": "freeconnect.lol",
@@ -2727,22 +3235,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T08:34:33.485784+00:00"
     },
-    "2c963f89": {
-      "protocol": "mtproto",
-      "server": "2.27.42.26",
-      "port": 443,
-      "secret": "eeee2df95325c79fa3a3b5a559bd59adfd706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485782+00:00"
-    },
-    "a4e3a751": {
-      "protocol": "mtproto",
-      "server": "45.134.38.140",
-      "port": 443,
-      "secret": "eebc5d6507a0d6a03acbefd1798adc14af7777772e6170617261742e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T08:34:33.485778+00:00"
-    },
     "38e29af7": {
       "protocol": "mtproto",
       "server": "linen.ashwren.xyz",
@@ -2783,14 +3275,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-11-30T08:34:33.485742+00:00"
     },
-    "742fbb05": {
-      "protocol": "mtproto",
-      "server": "dev.vetka.rest",
-      "port": 443,
-      "secret": "eecdd6a7c79fc13f435c20a0874f0658da6465762e7665746b612e72657374",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-30T08:34:33.485737+00:00"
-    },
     "73a98428": {
       "protocol": "mtproto",
       "server": "116.202.246.219",
@@ -2798,22 +3282,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T08:34:33.485735+00:00"
-    },
-    "41360c87": {
-      "protocol": "mtproto",
-      "server": "2.26.52.23",
-      "port": 443,
-      "secret": "ee5018602bc9cb9124a5c1cb0154634ad2706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485733+00:00"
-    },
-    "9741dc7f": {
-      "protocol": "mtproto",
-      "server": "46.225.253.114",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T08:34:33.485726+00:00"
     },
     "7a0725cc": {
       "protocol": "mtproto",
@@ -2839,14 +3307,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T08:34:33.485708+00:00"
     },
-    "198c43c7": {
-      "protocol": "mtproto",
-      "server": "31.76.77.197",
-      "port": 443,
-      "secret": "eea04d93701c5912f1e58cf67161dd45f6706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485706+00:00"
-    },
     "0a364fbd": {
       "protocol": "mtproto",
       "server": "176.65.151.77",
@@ -2854,38 +3314,6 @@
       "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T08:34:33.485698+00:00"
-    },
-    "c49cfd18": {
-      "protocol": "mtproto",
-      "server": "2.26.85.57",
-      "port": 443,
-      "secret": "ee470ad979df6233ed96590c3dcde61b42706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485696+00:00"
-    },
-    "a963101b": {
-      "protocol": "mtproto",
-      "server": "redflag.yazaebalsyadelatproxy.cc",
-      "port": 443,
-      "secret": "7mnomdiexo4iDKF3VXMisn9yZWRmbGFnLnlhemFlYmFsc3lhZGVsYXRwcm94eS5jYw`",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-11-30T08:34:33.485692+00:00"
-    },
-    "da0ee693": {
-      "protocol": "mtproto",
-      "server": "static.b-telega.shop",
-      "port": 443,
-      "secret": "ee9a3f90be73d8392fd072f9860a2699de7374617469632e622d74656c6567612e73686f70",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485675+00:00"
-    },
-    "26f5e839": {
-      "protocol": "mtproto",
-      "server": "178.236.245.98",
-      "port": 443,
-      "secret": "ee86b4315adbe231d1a6398b057f9869e86f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T08:34:33.485665+00:00"
     },
     "55fae86a": {
       "protocol": "mtproto",
@@ -2912,15 +3340,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-11-30T00:17:21.925293+00:00"
-    },
-    "523a23f9": {
-      "protocol": "socks5",
-      "server": "199.66.182.243",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-11-30T00:17:21.925289+00:00"
     },
     "2fe0fffa": {
       "protocol": "socks5",
@@ -3004,14 +3423,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T00:17:21.925207+00:00"
     },
-    "3db54ecd": {
-      "protocol": "mtproto",
-      "server": "checker-mizban.dablecheckz.info",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T00:17:21.925198+00:00"
-    },
     "c3f806bf": {
       "protocol": "mtproto",
       "server": "prater.shoeblack.sunny.teleseryepinoytv.com",
@@ -3027,22 +3438,6 @@
       "secret": "eeb66c9ff483d807e9f811a41f31dd0b59647a656e2e7275",
       "source": "tgmtproxy handshake",
       "last_seen": "2026-11-30T00:17:21.925186+00:00"
-    },
-    "70923372": {
-      "protocol": "mtproto",
-      "server": "name.namenewok.info",
-      "port": 8443,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T00:17:21.925180+00:00"
-    },
-    "14537efc": {
-      "protocol": "mtproto",
-      "server": "sudoaptupdate-y-sudoaptupgrade-y.logmanfi.info",
-      "port": 8443,
-      "secret": "1603010200010001fc030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T00:17:21.925171+00:00"
     },
     "68171db0": {
       "protocol": "mtproto",
@@ -3075,30 +3470,6 @@
       "secret": "ee38a5d0808e35f96059ef18236c1f194d31632e7275",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-30T00:17:21.925085+00:00"
-    },
-    "d9b6fead": {
-      "protocol": "mtproto",
-      "server": "parts.kemerovo.online",
-      "port": 443,
-      "secret": "ee1111222233334444555566667777888874342e6d79726b612e6469676974616c",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T00:17:21.925070+00:00"
-    },
-    "35c4b032": {
-      "protocol": "mtproto",
-      "server": "65.21.227.204",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T00:17:21.925061+00:00"
-    },
-    "b8538cff": {
-      "protocol": "mtproto",
-      "server": "srv-oowshw.smbiran.shop",
-      "port": 443,
-      "secret": "ee34f951f4eb7c490e26873500839bc4a1646c2e676f6f676c652e636f6d",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T00:17:21.925046+00:00"
     },
     "3b752527": {
       "protocol": "mtproto",
@@ -3163,14 +3534,6 @@
       "secret": "eee2970b9a0d34e958110ee25e8bc8378d6d61696c2e7275",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-30T00:17:21.924905+00:00"
-    },
-    "2fb1fd9b": {
-      "protocol": "mtproto",
-      "server": "49.13.59.213",
-      "port": 8443,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-30T00:17:21.924902+00:00"
     },
     "12286988": {
       "protocol": "mtproto",
@@ -3260,22 +3623,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-30T00:17:21.924725+00:00"
     },
-    "3e19fd61": {
-      "protocol": "mtproto",
-      "server": "79.137.196.223",
-      "port": 2053,
-      "secret": "eeee1701dff011da0ee1313d584fc565187777772e636c6f7564666c6172652e636f6d",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-30T00:17:21.924691+00:00"
-    },
-    "64aee386": {
-      "protocol": "mtproto",
-      "server": "predator-artist.top",
-      "port": 853,
-      "secret": "7lTOMw5GkMwpfSsDH_PyiLBtdC5ha2VuYWkuY2xpY2s)",
-      "source": "Prihs RU curated",
-      "last_seen": "2026-11-30T00:17:21.924668+00:00"
-    },
     "dd806b5c": {
       "protocol": "mtproto",
       "server": "176.117.107.165",
@@ -3301,15 +3648,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-11-29T16:57:06.265478+00:00"
-    },
-    "38af67d9": {
-      "protocol": "socks5",
-      "server": "192.111.130.2",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-11-29T16:57:06.265475+00:00"
     },
     "4f6b665f": {
       "protocol": "socks5",
@@ -3344,14 +3682,6 @@
       "secret": "eeba70264b55773b956a57b9ebe8b2d0cc647a656e2e7275",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-29T16:57:06.265423+00:00"
-    },
-    "4b8c3621": {
-      "protocol": "mtproto",
-      "server": "167.86.81.232",
-      "port": 443,
-      "secret": "ee225f29b78fa2a218d8bd70158e9ecc2c636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-29T16:57:06.265405+00:00"
     },
     "5ca2069f": {
       "protocol": "mtproto",
@@ -3416,14 +3746,6 @@
       "secret": "ee3aff3c6ac00f9a9b6bfe90449249953f636c6f7564666c6172652e636f6d",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-29T16:57:06.265252+00:00"
-    },
-    "20678874": {
-      "protocol": "mtproto",
-      "server": "65.109.214.109",
-      "port": 8443,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T16:57:06.265249+00:00"
     },
     "16c29408": {
       "protocol": "mtproto",
@@ -3521,14 +3843,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-29T16:57:06.265086+00:00"
     },
-    "d3e54045": {
-      "protocol": "mtproto",
-      "server": "87.248.129.97",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-29T16:57:06.265080+00:00"
-    },
     "aa76725e": {
       "protocol": "mtproto",
       "server": "lightmeadow.sorrelbay.xyz",
@@ -3569,22 +3883,6 @@
       "source": "dubblebyte handshake",
       "last_seen": "2026-11-29T16:57:06.265012+00:00"
     },
-    "1b60255d": {
-      "protocol": "mtproto",
-      "server": "178.105.249.190",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T16:57:06.264992+00:00"
-    },
-    "b7231f0e": {
-      "protocol": "mtproto",
-      "server": "87.248.129.98",
-      "port": 443,
-      "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-29T16:57:06.264966+00:00"
-    },
     "815a2a74": {
       "protocol": "mtproto",
       "server": "194.120.230.120",
@@ -3616,14 +3914,6 @@
       "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
       "source": "zakky RU resilient",
       "last_seen": "2026-11-29T16:57:06.264901+00:00"
-    },
-    "e17035d6": {
-      "protocol": "mtproto",
-      "server": "91.107.150.42",
-      "port": 8443,
-      "secret": "79e344818749bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T16:57:06.264898+00:00"
     },
     "c3e47950": {
       "protocol": "mtproto",
@@ -3733,14 +4023,6 @@
       "source": "aviamasters RU verified",
       "last_seen": "2026-11-29T07:28:20.605188+00:00"
     },
-    "73beba83": {
-      "protocol": "mtproto",
-      "server": "irl.firemedia.digital",
-      "port": 443,
-      "secret": "eeadd144b0531c1a9f5947e3cb29dc4fd569726c2e666972656d656469612e6469676974616c",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605172+00:00"
-    },
     "da7d1de0": {
       "protocol": "mtproto",
       "server": "pub.ultra-fast.cc",
@@ -3748,287 +4030,6 @@
       "secret": "eea456599a8256257da4f567917457aadf7075622e756c7472612d666173742e6363",
       "source": "dubblebyte handshake",
       "last_seen": "2026-11-29T07:28:20.605159+00:00"
-    },
-    "bac54e13": {
-      "protocol": "mtproto",
-      "server": "t1.lava-pro.ru",
-      "port": 443,
-      "secret": "7u6KFGBDiXosyHifmCJ_Oud0MS5sYXZhLXByby5ydQ",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605147+00:00"
-    },
-    "61856b16": {
-      "protocol": "mtproto",
-      "server": "quill.paperteapot.com",
-      "port": 443,
-      "secret": "eed09fb30e9ba945e3eb272875413c8c947175696c6c2e7061706572746561706f742e636f6d",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.605138+00:00"
-    },
-    "fe6595a0": {
-      "protocol": "mtproto",
-      "server": "www.tgda.best",
-      "port": 443,
-      "secret": "ee03744a1a378ea98bbaa8d388b30332727777772e746764612e62657374",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605135+00:00"
-    },
-    "ddf2a8a6": {
-      "protocol": "mtproto",
-      "server": "s7n.ir.ir.ir.meli-n12.info",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.605125+00:00"
-    },
-    "48e5371f": {
-      "protocol": "mtproto",
-      "server": "rasura11.tidalbirch.sbs",
-      "port": 8443,
-      "secret": "ee05271d0b222457576f0dc08514db733a786170692e6f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605110+00:00"
-    },
-    "003b9cdf": {
-      "protocol": "mtproto",
-      "server": "5.222.35.117",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.605101+00:00"
-    },
-    "e3b1b34b": {
-      "protocol": "mtproto",
-      "server": "167.86.98.8",
-      "port": 443,
-      "secret": "eed220b192bc0bd885be93e478f7b4926d636c6f7564666c6172652e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-29T07:28:20.605092+00:00"
-    },
-    "a5745e95": {
-      "protocol": "mtproto",
-      "server": "nemi55.tidelark.cc",
-      "port": 8443,
-      "secret": "ee39b02b17154fb63d766692b4c025153e706574726f766963682e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605073+00:00"
-    },
-    "cfa47267": {
-      "protocol": "mtproto",
-      "server": "tori.fi.endpro.tech",
-      "port": 443,
-      "secret": "eee68e265d96da13efc2ce1337910da6de746f72692e6669",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605048+00:00"
-    },
-    "787bad81": {
-      "protocol": "mtproto",
-      "server": "cembalo.dorcas.hydrogen.pinoywebtv.com",
-      "port": 443,
-      "secret": "ee1181b4783faf900567e3d3d57e4c374d647a656e2e7275",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-29T07:28:20.605045+00:00"
-    },
-    "b56b0cc8": {
-      "protocol": "mtproto",
-      "server": "5.222.0.59",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c8dd09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.605038+00:00"
-    },
-    "86990d73": {
-      "protocol": "mtproto",
-      "server": "razora52.fernlark.xyz",
-      "port": 8443,
-      "secret": "ee88520a4798e086857d87fd444d0b4ab4706574726f766963682e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.605022+00:00"
-    },
-    "a1def403": {
-      "protocol": "mtproto",
-      "server": "135.181.74.183",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.605000+00:00"
-    },
-    "968a3cfe": {
-      "protocol": "mtproto",
-      "server": "sukapo16.foxglade.xyz",
-      "port": 8443,
-      "secret": "ee0fde41eb62ad6ce7e55c5d018a87732e706574726f766963682e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604997+00:00"
-    },
-    "2cc2bbf0": {
-      "protocol": "mtproto",
-      "server": "tonyzo46.birchquay.xyz",
-      "port": 8443,
-      "secret": "eeae5ab45be1bccbba85eec21085b2fd20706574726f766963682e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604984+00:00"
-    },
-    "05caa7f4": {
-      "protocol": "mtproto",
-      "server": "207.180.203.24",
-      "port": 443,
-      "secret": "eee07026480787cbb217c9eafd37bce95b73332e616d617a6f6e6177732e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-29T07:28:20.604978+00:00"
-    },
-    "eca00f24": {
-      "protocol": "mtproto",
-      "server": "5.222.1.216",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604975+00:00"
-    },
-    "f7d640aa": {
-      "protocol": "mtproto",
-      "server": "dezori37.quietfjord.click",
-      "port": 443,
-      "secret": "eed445782cb1e82ad1cf49a53db0ec0ced786170692e6f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604972+00:00"
-    },
-    "c057a7cd": {
-      "protocol": "mtproto",
-      "server": "65.109.106.132",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604943+00:00"
-    },
-    "ac5ac048": {
-      "protocol": "mtproto",
-      "server": "176.65.151.69",
-      "port": 443,
-      "secret": "eeb3ecb15b607e2a3e74c70ecd23da05627777772e7370656564746573742e6e6574",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-29T07:28:20.604933+00:00"
-    },
-    "c8de93b4": {
-      "protocol": "mtproto",
-      "server": "logapo72.kelpmoor.xyz",
-      "port": 443,
-      "secret": "ee2ad112aa3c927eb2ebec44fd1733cc496f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604927+00:00"
-    },
-    "b4aaed1d": {
-      "protocol": "mtproto",
-      "server": "dew.ashwren.xyz",
-      "port": 443,
-      "secret": "ee6fcf868535df2309ee2f6ea5a6563ef9786170692e6f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604914+00:00"
-    },
-    "dd5b96b3": {
-      "protocol": "mtproto",
-      "server": "galaxy.tealbriar.xyz",
-      "port": 8443,
-      "secret": "ee161a50ae8c2609a3df6daa30ca2dfb9f786170692e6f7a6f6e2e7275",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-29T07:28:20.604911+00:00"
-    },
-    "651ea327": {
-      "protocol": "mtproto",
-      "server": "cedartrail.sorrelbay.xyz",
-      "port": 8443,
-      "secret": "ee07777dab17a2b6ca34206f724ecf161b6f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604901+00:00"
-    },
-    "768ffcc0": {
-      "protocol": "mtproto",
-      "server": "he.de-fa.1.mtproto.ru",
-      "port": 443,
-      "secret": "ee2111222233334444555566667777888862726f777365722e79616e6465782e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-11-29T07:28:20.604898+00:00"
-    },
-    "475d7cbc": {
-      "protocol": "mtproto",
-      "server": "88.99.211.3",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604867+00:00"
-    },
-    "773f0be1": {
-      "protocol": "mtproto",
-      "server": "falconginger.heronglade.space",
-      "port": 8443,
-      "secret": "ee00d12f51c9933e45b4a420734e2693ab706574726f766963682e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604838+00:00"
-    },
-    "1993d2dd": {
-      "protocol": "mtproto",
-      "server": "ghost.telehelp.top",
-      "port": 443,
-      "secret": "ee557d91e76213a83d8dabcca1014d4ea964726976652e676f6f676c652e636f6d",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604826+00:00"
-    },
-    "882a896e": {
-      "protocol": "mtproto",
-      "server": "138.201.223.116",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604817+00:00"
-    },
-    "8f46f1f9": {
-      "protocol": "mtproto",
-      "server": "66.94.107.23",
-      "port": 443,
-      "secret": "eecfcd09956992b6d4dd0bf6aa2a8f63cd676f6f676c65617069732e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-11-29T07:28:20.604738+00:00"
-    },
-    "15d94706": {
-      "protocol": "mtproto",
-      "server": "vinyga35.quillmarsh.xyz",
-      "port": 8443,
-      "secret": "ee66209693c31923590235bff3baec4bc1786170692e6f7a6f6e2e7275",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-11-29T07:28:20.604732+00:00"
-    },
-    "7a20d29f": {
-      "protocol": "mtproto",
-      "server": "144.31.40.65",
-      "port": 443,
-      "secret": "f1d9d508b12a71a2cae3116e294dbf69",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604719+00:00"
-    },
-    "27ad0760": {
-      "protocol": "mtproto",
-      "server": "85.133.199.17",
-      "port": 8443,
-      "secret": "104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604703+00:00"
-    },
-    "59713062": {
-      "protocol": "mtproto",
-      "server": "91.234.147.18",
-      "port": 443,
-      "secret": "00000000000000000000000000000000",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-11-29T07:28:20.604668+00:00"
-    },
-    "d540d84b": {
-      "protocol": "socks5",
-      "server": "107.174.30.94",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-11-28T23:41:18.429248+00:00"
     }
   }
 }

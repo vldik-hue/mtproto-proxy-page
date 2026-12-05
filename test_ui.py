@@ -32,7 +32,7 @@ assert 'data-confirm-id' in html, "reserve confirmation must use data attribute 
 print("working reserve confirm hook OK")
 
 
-assert 'data-attempt-link' in html, "primary proxy action must expose an attempt hook"
+assert 'data-attempt-link' in html or 'Сейчас нет MTProto, прошедших все проверки.' in html, "proxy action or empty state"
 assert '↗ Открыт' in html, "attempted badge copy must exist"
 assert '.attempted' in html, "attempted card styling must exist"
 assert 'Открыто ' in html and 'Работает ' in html and 'Осталось ' in html, "progress summary copy must exist"
@@ -49,7 +49,10 @@ print("transport tabs UI hooks OK")
 socks_count = len(re.findall(r'data-protocol="socks5"', html))
 assert socks_count <= 10, f"SOCKS5 diagnostic pool must be capped at 10, got {socks_count}"
 assert ('tg://socks?' in html) or ('SOCKS5: нет диагностических кандидатов' in html), "SOCKS5 mode must provide candidates or explicit empty state"
-assert 'TCP доступен' in html, "external reachability must be labeled as TCP only"
+assert 'TCP доступен' not in html, "TCP-only MTProto must not appear"
+assert html.count('data-protocol="mtproto"') <= 6, "cap MTProto reserve at six"
+assert 'три живых MTProto-проверки' in html, "verification scope must be explicit"
+assert ('3/3 MTProto' in html) or ('Сейчас нет MTProto, прошедших все проверки.' in html), "verified candidates or explicit empty state"
 print("SOCKS5 diagnostic UI constraints OK")
 
 
@@ -64,9 +67,9 @@ print("diagnostic decision UI OK")
 
 
 assert 'Telegram — рабочий доступ' in html, "access hub heading must exist"
-assert 'Рабочий маршрут: TgWsProxy → Cloudflare/WebSocket' in html, "working route must be the primary status"
-assert 'TgWsProxy-Android-v1.11.0-arm64-v8a.apk' in html, "direct ARM64 APK link must be present"
-assert 'Скачать TgWsProxy для Samsung / Android' in html, "download CTA must be obvious"
+assert 'Альтернативный маршрут: TgWsProxy → Cloudflare/WebSocket' in html, "working route must be the primary status"
+assert '/Regstar2/tg-ws-proxy-android/releases/latest' in html, "direct ARM64 APK link must be present"
+assert 'Последний официальный релиз TgWsProxy для Android' in html, "download CTA must be obvious"
 assert 'MTProto / SOCKS5 — диагностика и резерв' in html, "legacy radar must be demoted to diagnostics"
 assert html.index('Telegram — рабочий доступ') < html.index('data-transport="mtproto"'), "working WSS route must appear before legacy proxy tabs"
 print("Telegram access hub UI OK")

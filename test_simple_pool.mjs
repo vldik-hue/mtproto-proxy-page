@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {chooseNext,skipEndpoint} from './simple_pool.js';
+const now=Date.parse('2026-12-05T10:00:00Z'),stamp=new Date(now).toISOString();
+const a={id:'a',server:'example.org',port:443,protocol:'mtproto',verifiedAt:stamp,regionAt:stamp};
+const b={...a,id:'b',port:8443},c={...a,id:'c',server:'other.example'};
+assert.equal(chooseNext([a,b,c],{},now).id,'a');
+const s=skipEndpoint({},a,now);
+assert.equal(chooseNext([a,b,c],s,now).id,'c');
+assert.equal(chooseNext([a,b],s,now),null);
+assert.equal(chooseNext([{...a,regionAt:'2020-01-01'}],{},now),null);
+assert.equal(chooseNext([a],{},now+3*3600000),null);
+assert.equal(chooseNext([{...a,protocol:'socks5'}],{},now),null);
+assert.equal(chooseNext([{...a,protocol:'socks5'}],{},now,'socks5').id,'a');
+console.log('One candidate, host exclusion, expiry and transport tests OK');

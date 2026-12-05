@@ -8,6 +8,8 @@ on:
       - "test_ui.py"
       - "test_socks5.py"
       - "learning.js"
+      - "simple_pool.js"
+      - "test_simple_pool.mjs"
       - "test_learning.mjs"
       - ".github/workflows/update-page.yml"
   schedule:
@@ -34,6 +36,9 @@ jobs:
 
       - name: Install pinned MTProto checker
         run: python3 -m pip install 'git+https://github.com/alimghmi/mtproxychecker.git@80224c93c47242575107c83eb603d675e49226e8'
+
+      - name: Test one-candidate rotation
+        run: node test_simple_pool.mjs
 
       - name: Build page
         run: python3 update_page.py

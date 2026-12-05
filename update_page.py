@@ -7,7 +7,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-COUNT=200
 TIMEOUT=3.0
 UA="Mozilla/5.0 MTProtoProxyPage/5.0"
 
@@ -16,7 +15,7 @@ RAD="https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/"
 LATEST_RELEASE="https://github.com/Regstar2/tg-ws-proxy-android/releases/latest"
 COUNT=6
 PREFERRED_PORTS=set(range(1,65536))
-SOCKS5_COUNT=5
+SOCKS5_COUNT=2
 SOCKS5_VERIFY_LIMIT=160
 SOCKS5_SOURCE=("ProxyScrape live","https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/socks5/data.txt")
 
@@ -264,7 +263,7 @@ def main():
     cards=[]
     for i,p in enumerate(chosen,1):
         x=pid(p);typ="dd" if p["secret"].lower().startswith("dd") else ("ee" if p["secret"].lower().startswith("ee") else "other")
-        cards.append(f'''<div class="card" data-proxy-id="{x}" data-index="{i-1}" data-source="{html.escape(p["source"],quote=True)}" data-port="{p["port"]}" data-kind="{typ}" data-server="{html.escape(p["server"],quote=True)}" data-domain="{html.escape(dgroup(p["server"]),quote=True)}" data-secret="{html.escape(p["secret"],quote=True)}" data-protocol="mtproto">
+        cards.append(f'''<div class="card" data-proxy-id="{x}" data-index="{i-1}" data-source="{html.escape(p["source"],quote=True)}" data-port="{p["port"]}" data-kind="{typ}" data-server="{html.escape(p["server"],quote=True)}" data-domain="{html.escape(dgroup(p["server"]),quote=True)}" data-secret="{html.escape(p["secret"],quote=True)}" data-protocol="mtproto" data-verified-at="{html.escape(p['verified_at'],quote=True)}" data-region-at="{html.escape(p['moscow_checked'],quote=True)}" style="display:none">
         <div class="top">
           <div class="num">#{i}</div>
           <div class="host">{html.escape(p["server"])}:{p["port"]}</div>
@@ -272,18 +271,16 @@ def main():
         </div>
         <div class="meta">MTProto · {typ.upper()} · 3/3 MTProto · Москва {p["moscow_ms"]} мс · Radikal {p["uptime"]:.0%} ({p["checks"]} проверок)</div>
         <div class="actions">
-          <a class="btn open" data-attempt-link href="{html.escape(p["tg"],quote=True)}">▶ Проверить</a>
-          <button class="btn good" onclick="markWorking('{x}')">✅ Работает</button>
+          <a class="btn open" data-attempt-link href="{html.escape(p["tg"],quote=True)}">▶ Подключить</a>
         </div>
         </div>''')
-    if not cards:cards=['<div class="card"><b>Сейчас нет MTProto, прошедших все проверки.</b></div>']
     for i,p in enumerate(socks5,1):
         x=pid(p)
         qs={"server":p["server"],"port":p["port"]}
         if p.get("user"):qs["user"]=p["user"]
         if p.get("pass"):qs["pass"]=p["pass"]
         link="tg://socks?"+urllib.parse.urlencode(qs)
-        cards.append(f'''<div class="card" data-proxy-id="{x}" data-index="{i-1}" data-source="{html.escape(p["source"],quote=True)}" data-port="{p["port"]}" data-kind="socks5" data-server="{html.escape(p["server"],quote=True)}" data-domain="{html.escape(dgroup(p["server"]),quote=True)}" data-secret="" data-user="{html.escape(p.get("user",""),quote=True)}" data-pass="{html.escape(p.get("pass",""),quote=True)}" data-protocol="socks5">
+        cards.append(f'''<div class="card" data-proxy-id="{x}" data-index="{i-1}" data-source="{html.escape(p["source"],quote=True)}" data-port="{p["port"]}" data-kind="socks5" data-server="{html.escape(p["server"],quote=True)}" data-domain="{html.escape(dgroup(p["server"]),quote=True)}" data-secret="" data-user="{html.escape(p.get("user",""),quote=True)}" data-pass="{html.escape(p.get("pass",""),quote=True)}" data-protocol="socks5" style="display:none">
         <div class="top">
           <div class="num">S{i}</div>
           <div class="host">{html.escape(p["server"])}:{p["port"]}</div>
@@ -291,332 +288,82 @@ def main():
         </div>
         <div class="meta">SOCKS5 · handshake + Telegram CONNECT OK · {p["ms"]} мс · {html.escape(p["source"])}</div>
         <div class="actions">
-          <a class="btn open" data-attempt-link href="{html.escape(link,quote=True)}">▶ Проверить</a>
-          <button class="btn good" onclick="markWorking('{x}')">✅ Работает</button>
+          <a class="btn open" data-attempt-link href="{html.escape(link,quote=True)}">▶ Подключить</a>
         </div>
         </div>''')
-    socks_empty='<div class="card" id="socks5-empty" data-empty-transport="socks5" style="display:none"><b>SOCKS5: нет диагностических кандидатов.</b> Источник обновится автоматически.</div>'
 
     page=f'''<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Telegram — рабочий доступ</title><style>
-    *{{box-sizing:border-box}}
-    body{{font-family:Arial,sans-serif;max-width:760px;margin:auto;padding:10px 10px 108px;background:#f3f5f7;color:#202124}}
-    h1{{font-size:20px;margin:2px 0 4px}}
-    .lead{{color:#5f6368;line-height:1.3;font-size:12px;margin-bottom:8px}}
-    .progress{{background:#fff;border-radius:10px;padding:7px 9px;margin:8px 0;font-weight:700;font-size:12px;box-shadow:0 1px 5px #0001}}
-    .card{{background:#fff;border-radius:10px;padding:8px 9px;margin:6px 0;box-shadow:0 1px 6px #0001;transition:background .15s,border-color .15s}}
-    .card.attempted{{background:#eef4f8;outline:1px solid #b9cfdd}}
-    .top{{display:grid;grid-template-columns:30px 1fr auto;gap:5px;align-items:center}}
-    .num{{font-weight:800;color:#777;font-size:12px}}
-    .host{{font-weight:800;overflow-wrap:anywhere;font-size:13px;line-height:1.15}}
-    .status{{font-size:10px;font-weight:800;white-space:nowrap}}
-    .meta{{font-size:10px;color:#777;margin:3px 0 0 35px;overflow-wrap:anywhere;line-height:1.15}}
-    .actions{{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}}
-    .btn{{border:0;border-radius:8px;padding:8px 7px;color:#fff;font-weight:800;text-decoration:none;cursor:pointer;text-align:center;font-size:12px;line-height:1.1}}
-    .open{{background:#229ed9}} .good{{background:#2e9d53}} .badbatch{{background:#c64747}} .working{{background:#6b55c9}} .refresh{{background:#555;display:flex;align-items:center;justify-content:center}}
-    .controls{{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:7px 9px 8px;z-index:20;box-shadow:0 -3px 12px #0002}}
-    .controls-inner{{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}}
-    .sendhint{{font-size:10px;color:#666;margin-top:5px;line-height:1.2}}
-    .sourcebox{{font-size:10px;color:#666;background:#fff;border-radius:10px;padding:7px 8px;margin-top:8px;line-height:1.2}}
-    .transport-tabs{{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}}
-    .transport-tab{{border:0;border-radius:9px;padding:9px 5px;background:#e4e7eb;color:#3c4043;font-weight:800;font-size:12px;cursor:pointer}}
-    .transport-tab.active{{background:#229ed9;color:#fff}}
-    .transport-tab:disabled{{opacity:.55;cursor:not-allowed}}
-    .access-hero{{background:#fff;border-radius:14px;padding:14px;margin:4px 0 14px;box-shadow:0 1px 8px #0001}}
-    .access-title{{font-size:21px;font-weight:900;margin-bottom:5px}}
-    .access-ok{{font-size:13px;font-weight:800;margin:8px 0;color:#1f7a43}}
-    .access-steps{{font-size:12px;line-height:1.45;margin:8px 0;color:#444}}
-    .download{{display:block;background:#229ed9;color:#fff;text-decoration:none;font-weight:900;text-align:center;border-radius:10px;padding:11px 10px;margin:10px 0 7px}}
-    .access-note{{font-size:10px;line-height:1.35;color:#666}}
-    .diag-title{{font-size:15px;font-weight:900;margin:15px 0 5px}}
-    @media(max-width:520px){{
-      body{{padding:8px 7px 105px}}
-      h1{{font-size:18px}}
-      .actions{{grid-template-columns:1fr 1fr}}
-      .meta{{margin-left:0;font-size:9px}}
-      .top{{grid-template-columns:28px 1fr auto}}
-      .controls-inner{{grid-template-columns:repeat(3,1fr)}}
-    }}
+    <title>Telegram — прокси</title>
+    <style>
+    *{{box-sizing:border-box}}body{{font:16px Arial,sans-serif;max-width:520px;margin:auto;padding:20px 14px;background:#f3f5f7;color:#202124}}
+    h1{{font-size:23px;margin:0 0 8px}}.lead,.meta,.hint{{font-size:12px;color:#61666b;line-height:1.5}}
+    .card,section{{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 7px #0001}}
+    .top{{display:flex;align-items:center;gap:8px}}.num,.status{{display:none}}.host{{font-weight:700;overflow-wrap:anywhere}}.meta{{margin-top:8px}}
+    .btn{{display:block;width:100%;border:0;border-radius:10px;text-align:center;padding:14px 10px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}}
+    .open{{background:#229ed9;color:white;margin-top:14px}}.refresh{{background:#fff;border:1px solid #b9c4cf;color:#22435d;margin:12px 0}}
+    a{{color:#176caa}}details{{margin-top:20px}}summary{{cursor:pointer;font-weight:700}}.hint{{margin:10px 0}}.reserve a{{display:block;margin:9px 0}}[hidden]{{display:none!important}}
     </style></head><body>
-    <section class="access-hero">
-      <div class="access-title">Telegram — рабочий доступ</div>
-      <div class="access-ok">Альтернативный маршрут: TgWsProxy → Cloudflare/WebSocket</div>
-      <div class="access-steps">
-        1. Установи TgWsProxy на Android.<br>
-        2. Оставь основной маршрут <b>cf_proxy_ws</b>; свой Cloudflare Worker не обязателен.<br>
-        3. Запусти локальный прокси и примени его в Telegram.<br>
-        4. Если всё уже установлено и работает — просто запускай TgWsProxy перед Telegram.
-      </div>
-      <a class="download" href="{LATEST_RELEASE}">⬇ Последний официальный релиз TgWsProxy для Android</a>
-      <div class="access-note">Выбирай ARM64 APK из официального релиза. При зависании обнови приложение и перезапусти. Для клона Telegram можно попробовать проверенный внешний MTProto ниже.</div>
-    </section>
-
-    <div class="diag-title">MTProto / SOCKS5 — диагностика и резерв</div>
-    <div class="lead">Обновлено: {now}. MTProto: свежая проверка источника из Москвы, Radikal Stable ≥90% и минимум 12 проверок, затем три живых MTProto-проверки. Не более 6 кандидатов. SOCKS5 — отдельно, handshake + CONNECT к Telegram. Работа у твоего оператора не гарантирована.</div>
-    <div class="transport-tabs">
-      <button class="transport-tab" data-transport="mtproto">MTProto</button>
-      <button class="transport-tab" data-transport="socks5">SOCKS5</button>
-      <button class="transport-tab" data-transport="web" disabled>WEB · скоро</button>
-    </div>
-    <div class="progress" id="progress-summary">Открыто 0 · Работает 0 · Осталось 0</div>
-    <div class="sourcebox" id="diagnostic-summary">Диагностика транспорта ещё не начата.</div>
-    <div class="progress" id="progress">Загрузка...</div>
+    <h1>Telegram — прокси</h1>
+    <div class="lead">Обновлено: {now}. Показываем один вариант за раз.</div>
+    <section id="pool-message" aria-live="polite">Загрузка проверенных вариантов…</section>
     {''.join(cards)}
-    {socks_empty}
-    <div class="sourcebox" id="learn-summary">Обучение: пока нет подтверждённых результатов.</div>
-    <div class="sourcebox" id="source-summary">Статистика по источникам появится после первых оценок.</div>
-    <div id="working-reserve" data-working-reserve style="display:none"></div>
-    <div class="controls">
-      <div class="controls-inner">
-        <button class="btn badbatch" onclick="rejectCurrentBatch()">❌ 10 не работают</button>
-        <button class="btn working" onclick="showWorking()">⭐ Рабочие</button>
-        <a class="btn refresh" href="https://github.com/vldik-hue/mtproto-proxy-page/actions/workflows/update-page.yml" target="_blank" rel="noopener">🔄 Новый пул</a>
-      </div>
-      <div class="sendhint">Нерабочая десятка исчезнет сразу, и откроется следующая. Уже отмеченные «✅ Работает» не будут сброшены. «Новый пул сейчас» откроет GitHub Actions — там нажми Run workflow.</div>
-    </div>
+    <button class="btn refresh" id="new-pool">↻ Новый пул</button>
+    <div class="hint">Новый пул пропускает текущий адрес и показывает следующий, если он есть. Пропущенные серверы не повторяются в этом браузере 7 дней. Проверка из другой сети не гарантирует работу у твоего оператора.</div>
+    <div id="rebuild" hidden class="hint"><a href="https://github.com/vldik-hue/mtproto-proxy-page/actions/workflows/update-page.yml" target="_blank" rel="noopener">Запустить новую проверку на GitHub</a> (Run workflow; нужен доступ к репозиторию). Автообновление каждый час.</div>
+    <details class="reserve"><summary>Другие способы подключения</summary>
+    <a href="{LATEST_RELEASE}">Последний официальный релиз TgWsProxy для Android</a>
+    <a href="https://0xradikal.github.io/Free-Telegram-Proxy/">Radikal Top 100</a>
+    <a href="https://iwizard7.github.io/MTProxy_list/">MTProxy_list</a>
+    <button class="btn refresh" id="switch-transport">Показать резерв SOCKS5</button>
+    <div class="hint">SOCKS5: проверка handshake + CONNECT, не полноценный MTProto-тест.</div>
+    </details>
+    <noscript>Для выбора следующего прокси включи JavaScript. Резервные ссылки доступны без него.</noscript>
     <script type="module">
-    import {{ loadFeedback, saveFeedback, recordFeedback, selectBatch, rejectBatch, workingReserve, poolStatus, loadInteractionState, saveInteractionState, markAttempted, isAttempted, transportProgress, activeTransport, setActiveTransport, candidatesForTransport, buildProxyLink, diagnosticStatus }} from './learning.js';
-
-    const BATCH_SIZE=10;
+    import {{ loadFeedback }} from './learning.js';
+    import {{ chooseNext, endpoint, skipEndpoint }} from './simple_pool.js';
     const GENERATED_AT='{generated_iso}';
-    const SOCKS_FAILED_COPY='SOCKS5 не прошёл контрольный тест — не расширяем перебор; переходим к WEB.';
-    const allCards=Array.from(document.querySelectorAll('[data-proxy-id]'));
-    const candidates=allCards.map(card=>({{
-      id:card.dataset.proxyId||'',
-      server:card.dataset.server||'',
-      port:card.dataset.port||'',
-      source:card.dataset.source||'',
-      domain:card.dataset.domain||'',
-      secret:card.dataset.secret||'',
-      user:card.dataset.user||'',
-      pass:card.dataset.pass||'',
-      kind:card.dataset.kind||'',
-      protocol:card.dataset.protocol||'mtproto'
-    }}));
-    let feedback=loadFeedback(localStorage);
-    let interaction=loadInteractionState(localStorage);
-    let currentTransport=activeTransport(localStorage);
-    if(currentTransport==='web') currentTransport='mtproto';
-
-    function latestKind(id,protocol=currentTransport){{
-      const e=(feedback.events||[]).find(x=>x.id===id && (x.protocol||'mtproto')===protocol);
-      return e?e.kind:'';
-    }}
-
-    function scopedCandidates(){{
-      return candidatesForTransport(candidates,currentTransport);
-    }}
-
-    function scopedCards(){{
-      return allCards.filter(c=>(c.dataset.protocol||'mtproto')===currentTransport);
-    }}
-
-    function paintTabs(){{
-      document.querySelectorAll('[data-transport]').forEach(btn=>{{
-        btn.classList.toggle('active',btn.dataset.transport===currentTransport);
-      }});
-    }}
-
-    let migrated=false;
-    for(const card of allCards){{
-      const id=card.dataset.proxyId;
-      const legacy=localStorage.getItem('proxy-rating-'+id);
-      if((legacy==='good'||legacy==='bad') && !latestKind(id,'mtproto')){{
-        const candidate=scopedCandidates().find(x=>x.id===id);
-        if(candidate){{
-          feedback=recordFeedback(feedback,candidate,legacy,new Date().toISOString());
-          migrated=true;
-        }}
+    const cards=Array.from(document.querySelectorAll('[data-proxy-id]'));
+    const all=cards.map(card=>({{id:card.dataset.proxyId,server:card.dataset.server,port:card.dataset.port,
+      protocol:card.dataset.protocol,verifiedAt:card.dataset.verifiedAt||GENERATED_AT,
+      regionAt:card.dataset.regionAt||GENERATED_AT,card}}));
+    const key='proxy-skipped-endpoints-v2';
+    let skipped={{}};
+    try{{skipped=JSON.parse(localStorage.getItem(key)||'{{}}')||{{}};}}catch{{}}
+    let transport='mtproto',current=null;
+    const seen=new Set();
+    for(const e of loadFeedback(localStorage).events||[]) {{
+      const id=(e.protocol||'mtproto')+':'+e.id;
+      if(seen.has(id))continue;seen.add(id);
+      if(e.kind==='bad'&&e.server&&e.port) {{
+        const k=endpoint(e);skipped[k]=Math.max(Number(skipped[k])||0,Date.parse(e.at)||0);
       }}
     }}
-    if(migrated) saveFeedback(localStorage,feedback);
-
-    function paint(id,v){{
-      const e=document.getElementById('status-'+id);
-      const card=allCards.find(c=>c.dataset.proxyId===id);
-      if(!e||!card)return;
-      const attempted=isAttempted(interaction,id,card.dataset.protocol||'mtproto');
-      card.classList.toggle('attempted',attempted && v!=='good');
-      e.textContent=v==='good'?'✓ рабочий':v==='bad'?'✕ нерабочий':attempted?'↗ Открыт':'';
-      e.style.color=v==='good'?'#2e9d53':v==='bad'?'#c64747':attempted?'#386a8a':'#666';
+    function render(){{
+      cards.forEach(c=>c.style.display='none');
+      current=chooseNext(all,skipped,Date.now(),transport);
+      const msg=document.getElementById('pool-message');
+      const rebuild=document.getElementById('rebuild');
+      const mode=document.getElementById('switch-transport');
+      mode.textContent=transport==='mtproto'?'Показать резерв SOCKS5':'Вернуться к MTProto';
+      msg.hidden=Boolean(current);rebuild.hidden=Boolean(current);
+      if(current) current.card.style.display='block';
+      else msg.textContent='Нет новых свежих '+transport.toUpperCase()+' вариантов. Не показываем старые адреса повторно.';
     }}
-
-    function markAttemptFromLink(card){{
-      const id=card.dataset.proxyId;
-      const protocol=card.dataset.protocol||'mtproto';
-      interaction=markAttempted(interaction,id,protocol,new Date().toISOString());
-      saveInteractionState(localStorage,interaction);
-      paint(id,latestKind(id,protocol));
-      updateProgressSummary();
-    }}
-
-    function updateProgressSummary(){{
-      const p=transportProgress(candidates,feedback,interaction,currentTransport);
-      const el=document.getElementById('progress-summary');
-      if(el)el.textContent='Открыто '+p.attempted+' · Работает '+p.working+' · Осталось '+p.remaining;
-      const d=diagnosticStatus(currentTransport,p);
-      const diag=document.getElementById('diagnostic-summary');
-      if(diag)diag.textContent=(currentTransport==='socks5' && d.status==='failed')?SOCKS_FAILED_COPY:d.message;
-    }}
-
-    function markWorking(id){{
-      const candidate=candidates.find(x=>x.id===id);
-      if(!candidate)return;
-      if(latestKind(id,candidate.protocol||'mtproto')!=='good'){{
-        feedback=recordFeedback(feedback,candidate,'good',new Date().toISOString());
-        saveFeedback(localStorage,feedback);
+    document.getElementById('new-pool').addEventListener('click',()=>{{
+      if(current){{
+        skipped=skipEndpoint(skipped,current,Date.now());
+        try{{localStorage.setItem(key,JSON.stringify(skipped));}}catch{{}}
+        render();
+      }} else {{
+        const url=new URL(location.href);url.searchParams.set('refresh',String(Date.now()));location.replace(url.toString());
       }}
-      localStorage.setItem('proxy-rating-'+id,'good');
-      paint(id,'good');
-      renderBatch();
-    }}
-
-    function updateLearnSummary(){{
-      const good=(feedback.events||[]).filter(e=>e.kind==='good' && (e.protocol||'mtproto')===currentTransport);
-      const bad=(feedback.events||[]).filter(e=>e.kind==='bad' && (e.protocol||'mtproto')===currentTransport);
-      const el=document.getElementById('learn-summary');
-      if(!el)return;
-      if(!good.length){{
-        el.textContent='Обучение: подтверждённых рабочих пока нет · отбраковано '+bad.length;
-        return;
-      }}
-      const ports={{}},sources={{}},domains={{}};
-      good.forEach(e=>{{
-        ports[e.port]=(ports[e.port]||0)+1;
-        sources[e.source]=(sources[e.source]||0)+1;
-        domains[e.domain]=(domains[e.domain]||0)+1;
-      }});
-      const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0];
-      const p=top(ports),s=top(sources),d=top(domains);
-      el.innerHTML='<b>Обучение:</b> рабочих '+good.length+' · плохих '+bad.length+
-        (p?' · лучший порт '+p[0]:'')+
-        (s?' · источник '+s[0]:'')+
-        (d?' · семья '+d[0]:'');
-    }}
-
-    function updateSourceSummary(){{
-      const rows=[];
-      for(const [key,stat] of Object.entries(feedback.stats||{{}})){{
-        if(!key.startsWith('source:'))continue;
-        rows.push([key.slice(7),stat.good||0,stat.bad||0]);
-      }}
-      rows.sort((a,b)=>(b[1]-b[2])-(a[1]-a[2]));
-      const el=document.getElementById('source-summary');
-      if(!el)return;
-      if(!rows.length){{el.textContent='Статистика по источникам появится после первых оценок.';return;}}
-      el.innerHTML='<b>Локально по источникам:</b> '+rows.map(r=>r[0]+': ✅ '+r[1]+' / ❌ '+r[2]).join(' · ');
-    }}
-
-    function renderBatch(){{
-      const reserveBox=document.getElementById('working-reserve');
-      if(reserveBox){{reserveBox.style.display='none';reserveBox.innerHTML='';}}
-      const socksEmpty=document.getElementById('socks5-empty');
-      if(socksEmpty)socksEmpty.style.display='none';
-      allCards.forEach(c=>c.style.display='none');
-      paintTabs();
-      const scoped=scopedCandidates();
-      const selected=selectBatch(scoped,feedback,BATCH_SIZE,Date.now(),interaction,currentTransport);
-      if(!selected.length){{
-        if(currentTransport==='socks5' && socksEmpty)socksEmpty.style.display='block';
-        const status=poolStatus(scoped,feedback,GENERATED_AT,Date.now());
-        const next=new Date(status.nextRefreshAt).toLocaleTimeString('ru-RU',{{hour:'2-digit',minute:'2-digit'}});
-        const pr=document.getElementById('progress');
-        if(pr)pr.textContent='Все кандидаты этого пула проверены · отбраковано '+status.rejected+' · Следующее автообновление около '+next;
-        updateLearnSummary();
-        updateSourceSummary();
-        return;
-      }}
-      const ids=new Set(selected.map(x=>x.id));
-      scopedCards().filter(c=>ids.has(c.dataset.proxyId)).forEach(c=>{{
-        c.style.display='block';
-        paint(c.dataset.proxyId,latestKind(c.dataset.proxyId,currentTransport));
-      }});
-      const badIds=new Set((feedback.events||[]).filter(e=>e.kind==='bad' && (e.protocol||'mtproto')===currentTransport).map(e=>e.id));
-      const goodIds=new Set((feedback.events||[]).filter(e=>e.kind==='good' && (e.protocol||'mtproto')===currentTransport).map(e=>e.id));
-      const pr=document.getElementById('progress');
-      if(pr)pr.textContent='Сейчас '+selected.length+' · отбраковано '+badIds.size+' · рабочих '+goodIds.size+' · 8 лучших + 2 новых';
-      updateLearnSummary();
-      updateSourceSummary();
-      updateProgressSummary();
-    }}
-
-    function rejectCurrentBatch(){{
-      const visible=scopedCards().filter(c=>c.style.display!=='none');
-      const ids=visible.map(c=>c.dataset.proxyId);
-      feedback=rejectBatch(feedback,scopedCandidates(),ids,new Date().toISOString());
-      for(const id of ids){{
-        if(latestKind(id,currentTransport)==='bad' && currentTransport==='mtproto') localStorage.setItem('proxy-rating-'+id,'bad');
-      }}
-      saveFeedback(localStorage,feedback);
-      renderBatch();
-      window.scrollTo({{top:0,behavior:'smooth'}});
-    }}
-
-    function ageLabel(item){{
-      if(item.ageBand==='today')return 'сегодня';
-      if(item.ageBand==='yesterday')return 'вчера';
-      if(item.ageBand==='recent'){{
-        const days=Math.max(2,Math.floor((Date.now()-Date.parse(item.lastGoodAt))/86400000));
-        return days+' дн. назад';
-      }}
-      return 'давно';
-    }}
-
-    function showWorking(){{
-      allCards.forEach(c=>c.style.display='none');
-      const box=document.getElementById('working-reserve');
-      const scoped=scopedCandidates();
-      const catalog=Object.fromEntries(scoped.map(x=>[x.id,x]));
-      const reserve=workingReserve(feedback,catalog,Date.now(),currentTransport);
-      if(!box)return;
-      if(!reserve.length){{
-        box.style.display='block';
-        box.innerHTML='<div class="card"><b>Пока нет подтверждённых рабочих прокси.</b></div>';
-        return;
-      }}
-      box.style.display='block';
-      box.innerHTML=reserve.map(item=>{{
-        const link=buildProxyLink(item);
-        return '<div class="card" data-working-reserve-row>'+
-          '<div class="top"><div class="num">⭐</div><div class="host">'+item.server+':'+item.port+'</div><span class="status">✓ '+item.goodCount+'×</span></div>'+
-          '<div class="meta">'+item.protocol.toUpperCase()+' · '+item.source+' · работал: '+ageLabel(item)+'</div>'+
-          '<div class="actions"><a class="btn open" href="'+link+'">▶ Подключить</a><button class="btn good" data-confirm-id="'+item.id+'">✅ Подтвердить</button></div>'+
-          '</div>';
-      }}).join('');
-      box.querySelectorAll('[data-confirm-id]').forEach(btn=>{{
-        btn.addEventListener('click',()=>confirmWorking(btn.dataset.confirmId));
-      }});
-    }}
-
-    function confirmWorking(id){{
-      const candidate=candidates.find(x=>x.id===id);
-      if(!candidate)return;
-      feedback=recordFeedback(feedback,candidate,'good',new Date().toISOString());
-      saveFeedback(localStorage,feedback);
-      localStorage.setItem('proxy-rating-'+id,'good');
-      showWorking();
-    }}
-
-    document.querySelectorAll('[data-transport]:not([disabled])').forEach(btn=>{{
-      btn.addEventListener('click',()=>{{
-        currentTransport=btn.dataset.transport;
-        setActiveTransport(localStorage,currentTransport);
-        renderBatch();
-      }});
     }});
-
-    document.querySelectorAll('[data-attempt-link]').forEach(link=>{{
-      link.addEventListener('click',()=>{{
-        const card=link.closest('[data-proxy-id]');
-        if(card) markAttemptFromLink(card);
-      }});
+    document.getElementById('switch-transport').addEventListener('click',()=>{{
+      transport=transport==='mtproto'?'socks5':'mtproto';render();
     }});
-
-    window.markWorking=markWorking;
-    window.rejectCurrentBatch=rejectCurrentBatch;
-    window.showWorking=showWorking;
-    window.confirmWorking=confirmWorking;
-    renderBatch();
+    window.addEventListener('pageshow',render);
+    setInterval(render,60000);
+    render();
     </script></body></html>'''
     Path("index.html").write_text(page,encoding="utf-8")
 

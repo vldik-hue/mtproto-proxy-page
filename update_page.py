@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-import hashlib, html, json, re, socket, time, urllib.parse, urllib.request
+import base64, hashlib, html, ipaddress, json, re, socket, time, urllib.parse, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
@@ -11,25 +11,11 @@ COUNT=200
 TIMEOUT=3.0
 UA="Mozilla/5.0 MTProtoProxyPage/5.0"
 
-CONFIRMED=[
-    ("m.aysghfkzcxg.info",8443,"eeNEgYdJvXrFGRMCIMJdCQ","подтверждён пользователем 04.10.2026"),
-    ("nngo.cc",443,"ddf390d9757cb92d87826bcef28a6e75ed","подтверждён раньше"),
-    ("nnmm.me",443,"ddf390d9757cb92d87826bcef28a6e75ed","та же рабочая семья"),
-    ("85.192.35.94",443,"ddf390d9757cb92d87826bcef28a6e75ed","та же рабочая семья"),
-]
-SOURCES=[
-    # Практический список именно для обхода блокировок в РФ.
-    ("Prihs RU curated","https://raw.githubusercontent.com/vpnsvpns/Prihs/main/README.md"),
-    # Реальная MTProto/FakeTLS-проверка, обновление каждый час.
-    ("tgmtproxy handshake","https://raw.githubusercontent.com/tgmtproxy/telegram-mtproto-proxy-list/main/proxies.txt"),
-    # Реальная MTProto handshake-проверка, отдельный независимый проект.
-    ("dubblebyte handshake","https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/all_proxies.txt"),
-    # Российский агрегатор: публикует только подтверждённые соединения.
-    ("aviamasters RU verified","https://raw.githubusercontent.com/aviamastersgh/mtproto-free-russia/main/verified_proxies.txt"),
-    # Список с проверкой из России через внешние точки и FakeTLS handshake.
-    ("zakky RU resilient","https://zakky8.github.io/mtproto-proxy-pro/censorship_resistant.txt"),
-]
-PREFERRED_PORTS={443,853,8443,9443,2053,2083,2096,25565}
+PINK="https://raw.githubusercontent.com/tgproxypink/telegram-proxy-list/main/proxies.json"
+RAD="https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/"
+LATEST_RELEASE="https://github.com/Regstar2/tg-ws-proxy-android/releases/latest"
+COUNT=6
+PREFERRED_PORTS=set(range(1,65536))
 SOCKS5_COUNT=5
 SOCKS5_VERIFY_LIMIT=160
 SOCKS5_SOURCE=("ProxyScrape live","https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/socks5/data.txt")
@@ -80,15 +66,94 @@ def dgroup(host):
     if re.fullmatch(r'\d+\.\d+\.\d+\.\d+',host):return host
     x=host.lower().split(".");return ".".join(x[-2:]) if len(x)>=2 else host.lower()
 
+def fresh(stamp,clock):
+    try:
+        age=clock-datetime.fromisoformat(stamp.replace("Z","+00:00"))
+        return timedelta(minutes=-5)<=age<=timedelta(hours=2)
+    except (ValueError,TypeError,AttributeError):return False
+
+def canonical(server,port,secret):
+    host=str(server).lower().rstrip(".")
+    port=int(port)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,252}",host) or not 1<=port<=65535:raise ValueError("host/port")
+    secret=str(secret).strip()
+    if not re.fullmatch(r"[A-Za-z0-9_+/=-]{20,512}",secret):raise ValueError("secret")
+    raw=bytes.fromhex(secret) if len(secret)%2==0 and re.fullmatch(r"[0-9a-fA-F]+",secret) else base64.b64decode(secret+"="*(-len(secret)%4),altchars=b"-_",validate=True)
+    if not (len(raw)==16 or (len(raw)==17 and raw[0]==0xdd) or (len(raw)>17 and raw[0]==0xee)):raise ValueError("secret kind")
+    return host,port,raw.hex()
+
+def eligible(pink,stable,stamp,clock):
+    if not fresh(pink.get("updated"),clock) or not fresh(stamp,clock):return []
+    ranked={}
+    for p in stable:
+        try:
+            k=canonical(p["server"],p["port"],p["secret"])
+            uptime,checks=float(p["uptime"]),int(p["checks"])
+            if .9<=uptime<=1 and checks>=12:ranked[k]=(uptime,checks)
+        except (KeyError,ValueError,TypeError):continue
+    out={}
+    for p in pink.get("proxies",[]):
+        try:
+            if p.get("kind")!="mtproto" or not fresh(p.get("checked"),clock):continue
+            u=urllib.parse.urlsplit(p["link"])
+            if not ((u.scheme=="https" and u.netloc=="t.me" and u.path=="/proxy") or (u.scheme=="tg" and u.netloc=="proxy")):continue
+            q=urllib.parse.parse_qs(u.query)
+            k=canonical(q["server"][0],q["port"][0],q["secret"][0])
+            if k not in ranked:continue
+            ping=int(p["ping_ms"])
+            if not 0<=ping<=10000:continue
+            uptime,checks=ranked[k]
+            out[k]=dict(server=k[0],port=k[1],secret=k[2],source="TGProxy Pink + Radikal Stable",
+                        tg="tg://proxy?"+urllib.parse.urlencode(dict(zip(("server","port","secret"),k))),
+                        moscow_ms=ping,moscow_checked=p["checked"],rad_checked=stamp,uptime=uptime,checks=checks)
+        except (KeyError,ValueError,TypeError,IndexError):continue
+    return sorted(out.values(),key=lambda p:(-p["uptime"],-int(len(p["secret"])>34 and p["secret"].startswith("ee")),-p["checks"],p["moscow_ms"]))
+
 def collect():
-    b=defaultdict(list)
-    for h,p,s,label in CONFIRMED:
-        q=norm(h,p,s,"white-list")
-        if q:q["label"]=label;b["white-list"].append(q)
-    for label,url in SOURCES:
-        try:b[label].extend(parse(get(url),label)[:180])
-        except Exception as e:print("source failed",label,e)
-    return b
+    try:
+        pink=json.loads(get(PINK))
+        idx=json.loads(get(RAD+"index.json"))
+        stable=json.loads(get(RAD+"stable/proxies.json"))
+        if json.loads(get(RAD+"index.json")).get("updated")!=idx.get("updated"):
+            print("Radikal snapshot changed; no MTProto candidates");return []
+        items=eligible(pink,stable,idx.get("updated"),datetime.now(timezone.utc))
+        print("eligible regional + stable intersection:",len(items))
+        return items
+    except Exception as e:
+        print("Source error; no MTProto candidates:",type(e).__name__);return []
+
+def verify_three(p,checker=None,sleeper=time.sleep):
+    if checker is None:
+        from mtproxy_checker import CheckOptions,check_proxy
+        try:
+            ips={row[4][0] for row in socket.getaddrinfo(p["server"],p["port"],type=socket.SOCK_STREAM)}
+            if not ips or not all(ipaddress.ip_address(i).is_global for i in ips):return False
+        except (OSError,ValueError):return False
+        checker=lambda url:check_proxy(url,CheckOptions(connect_timeout=4,response_timeout=4))
+    timings=[]
+    for i in range(3):
+        r=checker(p["tg"])
+        if not r.ok or not r.server_nonce:return False
+        timings.append(round(r.rtt_ms or 0))
+        if i<2:sleeper(1)
+    p["live_ms"]=timings
+    p["verified_at"]=datetime.now(timezone.utc).isoformat()
+    return True
+
+def verified_pool(items):
+    # Bound the work and preserve diversity. Never backfill with unchecked addresses.
+    distinct=[];domains=set()
+    for p in items:
+        d=dgroup(p["server"])
+        if d in domains:continue
+        domains.add(d);distinct.append(p)
+        if len(distinct)>=12:break
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results=list(ex.map(verify_three,distinct))
+    clock=datetime.now(timezone.utc)
+    selected=[p for p,ok in zip(distinct,results) if ok and fresh(p["moscow_checked"],clock) and fresh(p["rad_checked"],clock)][:COUNT]
+    print("3/3 MTProto verified for page:",len(selected))
+    return selected
 
 def _recv_exact(sock,n):
     data=b""
@@ -136,17 +201,6 @@ def socks5_probe(p,target_host="149.154.167.50",target_port=443,timeout=TIMEOUT)
     except Exception:
         return p,None
 
-def check(p):
-    vals=[]
-    for n in range(2):
-        t=time.perf_counter()
-        try:
-            with socket.create_connection((p["server"],p["port"]),timeout=TIMEOUT):
-                vals.append(int((time.perf_counter()-t)*1000))
-        except Exception:return p,None
-        if n==0:time.sleep(.35)
-    return p,round(sum(vals)/len(vals))
-
 def verify_socks5():
     label,url=SOCKS5_SOURCE
     try:candidates=parse_socks5(get(url),label)[:SOCKS5_VERIFY_LIMIT]
@@ -167,47 +221,6 @@ def verify_socks5():
         if len(chosen)>=SOCKS5_COUNT:break
     return chosen
 
-def verify(b):
-    items=[p for arr in b.values() for p in arr[:120]]
-    passed=[]
-    with ThreadPoolExecutor(max_workers=24) as ex:
-        fs=[ex.submit(check,p) for p in items]
-        for f in as_completed(fs):
-            p,ms=f.result()
-            if ms is not None:
-                p=dict(p);p["ms"]=ms;passed.append(p)
-    out=defaultdict(list)
-    for p in passed:out[p["source"]].append(p)
-    for src in out:out[src].sort(key=lambda x:x["ms"])
-    return out
-
-def choose(by,count):
-    chosen=[];keys=set();domains=set()
-    for p in by.get("white-list",[]):
-        k=(p["server"].lower(),p["port"],p["secret"])
-        if k not in keys:chosen.append(p);keys.add(k);domains.add(dgroup(p["server"]))
-        if len(chosen)>=count:return chosen
-    order=[x[0] for x in SOURCES];idx=defaultdict(int)
-    while len(chosen)<count:
-        added=False
-        for src in order:
-            arr=by.get(src,[])
-            while idx[src]<len(arr):
-                p=arr[idx[src]];idx[src]+=1
-                k=(p["server"].lower(),p["port"],p["secret"]);dg=dgroup(p["server"])
-                if k in keys or dg in domains:continue
-                chosen.append(p);keys.add(k);domains.add(dg);added=True;break
-            if len(chosen)>=count:break
-        if not added:break
-    if len(chosen)<count:
-        rest=[p for arr in by.values() for p in arr];rest.sort(key=lambda x:x["ms"])
-        for p in rest:
-            k=(p["server"].lower(),p["port"],p["secret"])
-            if k in keys:continue
-            chosen.append(p);keys.add(k)
-            if len(chosen)>=count:break
-    return chosen
-
 def pid(p):
     if p.get("protocol")=="socks5":
         raw=f"socks5|{p['server']}|{p['port']}|{p.get('user','')}|{p.get('pass','')}"
@@ -216,7 +229,7 @@ def pid(p):
     return hashlib.sha256(raw.encode()).hexdigest()[:8]
 
 def main():
-    chosen=choose(verify(collect()),COUNT)
+    chosen=verified_pool(collect())
     socks5=verify_socks5()
 
     # Каталог нужен сборщику обратной связи: ID -> конкретный прокси.
@@ -231,7 +244,8 @@ def main():
         x=pid(p)
         catalog["proxies"][x]={
             "protocol":"mtproto","server":p["server"],"port":p["port"],"secret":p["secret"],
-            "source":p["source"],"last_seen":datetime.now(timezone.utc).isoformat()
+            "source":p["source"],"last_seen":datetime.now(timezone.utc).isoformat(),
+            "verified_at":p["verified_at"],"moscow_checked":p["moscow_checked"],"uptime":p["uptime"],"checks":p["checks"],"live_ms":p["live_ms"]
         }
     for p in socks5:
         x=pid(p)
@@ -256,13 +270,13 @@ def main():
           <div class="host">{html.escape(p["server"])}:{p["port"]}</div>
           <span id="status-{x}" class="status"></span>
         </div>
-        <div class="meta">MTProto · {typ.upper()} · TCP доступен · {p["ms"]} мс · {html.escape(p["source"])}</div>
+        <div class="meta">MTProto · {typ.upper()} · 3/3 MTProto · Москва {p["moscow_ms"]} мс · Radikal {p["uptime"]:.0%} ({p["checks"]} проверок)</div>
         <div class="actions">
           <a class="btn open" data-attempt-link href="{html.escape(p["tg"],quote=True)}">▶ Проверить</a>
           <button class="btn good" onclick="markWorking('{x}')">✅ Работает</button>
         </div>
         </div>''')
-    if not cards:cards=['<div class="card"><b>Сейчас кандидатов MTProto нет.</b></div>']
+    if not cards:cards=['<div class="card"><b>Сейчас нет MTProto, прошедших все проверки.</b></div>']
     for i,p in enumerate(socks5,1):
         x=pid(p)
         qs={"server":p["server"],"port":p["port"]}
@@ -326,19 +340,19 @@ def main():
     </style></head><body>
     <section class="access-hero">
       <div class="access-title">Telegram — рабочий доступ</div>
-      <div class="access-ok">✅ Рабочий маршрут: TgWsProxy → Cloudflare/WebSocket</div>
+      <div class="access-ok">Альтернативный маршрут: TgWsProxy → Cloudflare/WebSocket</div>
       <div class="access-steps">
         1. Установи TgWsProxy на Android.<br>
         2. Оставь основной маршрут <b>cf_proxy_ws</b>; свой Cloudflare Worker не обязателен.<br>
         3. Запусти локальный прокси и примени его в Telegram.<br>
         4. Если всё уже установлено и работает — просто запускай TgWsProxy перед Telegram.
       </div>
-      <a class="download" href="https://github.com/Regstar2/tg-ws-proxy-android/releases/download/v1.11.0/TgWsProxy-Android-v1.11.0-arm64-v8a.apk">⬇ Скачать TgWsProxy для Samsung / Android</a>
-      <div class="access-note">ARM64 · TgWsProxy v1.11.0 · официальный APK из GitHub Releases. Этот маршрут использует WebSocket/Cloudflare наружу; MTProto на странице ниже оставлен только как диагностика и резерв.</div>
+      <a class="download" href="{LATEST_RELEASE}">⬇ Последний официальный релиз TgWsProxy для Android</a>
+      <div class="access-note">Выбирай ARM64 APK из официального релиза. При зависании обнови приложение и перезапусти. Для клона Telegram можно попробовать проверенный внешний MTProto ниже.</div>
     </section>
 
     <div class="diag-title">MTProto / SOCKS5 — диагностика и резерв</div>
-    <div class="lead">Обновлено: {now}. Внешняя проверка MTProto означает только, что TCP-порт доступен. SOCKS5 попадает в выдачу только после handshake + CONNECT к Telegram. Реальную работу в твоей сети подтверждаешь ты.</div>
+    <div class="lead">Обновлено: {now}. MTProto: свежая проверка источника из Москвы, Radikal Stable ≥90% и минимум 12 проверок, затем три живых MTProto-проверки. Не более 6 кандидатов. SOCKS5 — отдельно, handshake + CONNECT к Telegram. Работа у твоего оператора не гарантирована.</div>
     <div class="transport-tabs">
       <button class="transport-tab" data-transport="mtproto">MTProto</button>
       <button class="transport-tab" data-transport="socks5">SOCKS5</button>

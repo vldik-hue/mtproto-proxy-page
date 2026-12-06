@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {chooseNext,skipEndpoint} from './simple_pool.js';
+import {chooseNext,skipEndpoint,validSaved,savedLink} from './simple_pool.js';
 const now=Date.parse('2026-12-05T10:00:00Z'),stamp=new Date(now).toISOString();
 const a={id:'a',server:'example.org',port:443,protocol:'mtproto',verifiedAt:stamp,regionAt:stamp};
 const b={...a,id:'b',port:8443},c={...a,id:'c',server:'other.example'};
@@ -12,3 +12,11 @@ assert.equal(chooseNext([a],{},now+3*3600000),null);
 assert.equal(chooseNext([{...a,protocol:'socks5'}],{},now),null);
 assert.equal(chooseNext([{...a,protocol:'socks5'}],{},now,'socks5').id,'a');
 console.log('One candidate, host exclusion, expiry and transport tests OK');
+
+const saved={...a,secret:'ab'.repeat(16),confirmedAt:stamp};
+assert.equal(validSaved(saved,now+9*3600000),true);
+assert.equal(chooseNext([a],{},now+9*3600000),null);
+assert.equal(validSaved(saved,now+8*24*3600000),false);
+assert.equal(validSaved({...saved,secret:'bad'},now),false);
+assert.match(savedLink(saved),/^tg:\/\/proxy\?server=example\.org&port=443&secret=/);
+console.log('Personal confirmation survives pool expiry; invalid and expired saved items excluded');

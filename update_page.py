@@ -307,9 +307,12 @@ def main():
     <div class="lead">Обновлено: {now}. Показываем один вариант за раз.</div>
     <section id="pool-message" aria-live="polite">Загрузка проверенных вариантов…</section>
     {''.join(cards)}
+    <section id="saved-proxy" hidden><div class="host" id="saved-host"></div><div class="meta" id="saved-meta"></div><a class="btn open" id="saved-link">▶ Подключить</a></section>
+    <button id="save-proxy" hidden style="background:none;border:0;color:#176caa;cursor:pointer;padding:5px 0">Сохранить рабочий прокси</button>
     <button class="btn refresh" id="new-pool">↻ Новый пул</button>
     <div class="hint">Новый пул пропускает текущий адрес и показывает следующий, если он есть. Пропущенные серверы не повторяются в этом браузере 7 дней. Проверка из другой сети не гарантирует работу у твоего оператора.</div>
-    <div id="rebuild" hidden class="hint"><a href="https://github.com/vldik-hue/mtproto-proxy-page/actions/workflows/update-page.yml" target="_blank" rel="noopener">Запустить новую проверку на GitHub</a> (Run workflow; нужен доступ к репозиторию). Автообновление каждый час.</div>
+    <div id="rebuild" hidden class="hint"><a href="https://github.com/vldik-hue/mtproto-proxy-page/actions/workflows/update-page.yml" target="_blank" rel="noopener">Запустить новую проверку на GitHub</a> (Run workflow; нужен доступ к репозиторию). Запланировано каждый час, возможны задержки.</div>
+    <div class="hint" id="fallback" hidden>Пока нет свежего пула: <a href="{LATEST_RELEASE}">TgWsProxy</a> · <a href="https://tgproxy.pink/">TGProxy Pink</a> · <a href="https://0xradikal.github.io/Free-Telegram-Proxy/">Radikal</a>. Это отдельные источники, а не проверенные нами варианты.</div>
     <details class="reserve"><summary>Другие способы подключения</summary>
     <a href="{LATEST_RELEASE}">Последний официальный релиз TgWsProxy для Android</a>
     <a href="https://0xradikal.github.io/Free-Telegram-Proxy/">Radikal Top 100</a>
@@ -320,16 +323,20 @@ def main():
     <noscript>Для выбора следующего прокси включи JavaScript. Резервные ссылки доступны без него.</noscript>
     <script type="module">
     import {{ loadFeedback }} from './learning.js';
-    import {{ chooseNext, endpoint, skipEndpoint }} from './simple_pool.js';
+    import {{ chooseNext, endpoint, skipEndpoint, validSaved, savedLink }} from './simple_pool.js?v=2';
     const GENERATED_AT='{generated_iso}';
     const cards=Array.from(document.querySelectorAll('[data-proxy-id]'));
     const all=cards.map(card=>({{id:card.dataset.proxyId,server:card.dataset.server,port:card.dataset.port,
-      protocol:card.dataset.protocol,verifiedAt:card.dataset.verifiedAt||GENERATED_AT,
+      protocol:card.dataset.protocol,secret:card.dataset.secret,verifiedAt:card.dataset.verifiedAt||GENERATED_AT,
       regionAt:card.dataset.regionAt||GENERATED_AT,card}}));
     const key='proxy-skipped-endpoints-v2';
     let skipped={{}};
     try{{skipped=JSON.parse(localStorage.getItem(key)||'{{}}')||{{}};}}catch{{}}
+    const savedKey='proxy-personal-confirmed-v1';
+    let saved=null;
+    try{{saved=JSON.parse(localStorage.getItem(savedKey)||'null');}}catch{{}}
     let transport='mtproto',current=null;
+    function setSaved(p){{saved=p;try{{if(p)localStorage.setItem(savedKey,JSON.stringify(p));else localStorage.removeItem(savedKey);}}catch{{}}}}
     const seen=new Set();
     for(const e of loadFeedback(localStorage).events||[]) {{
       const id=(e.protocol||'mtproto')+':'+e.id;
@@ -340,18 +347,35 @@ def main():
     }}
     function render(){{
       cards.forEach(c=>c.style.display='none');
-      current=chooseNext(all,skipped,Date.now(),transport);
+      const pin=transport==='mtproto'&&validSaved(saved,Date.now())?saved:null;
+      current=pin||chooseNext(all,skipped,Date.now(),transport);
+      const savedBox=document.getElementById('saved-proxy');
+      savedBox.hidden=!pin;
+      if(pin){{
+        document.getElementById('saved-host').textContent=pin.server+':'+pin.port;
+        document.getElementById('saved-meta').textContent='Работал у тебя '+new Date(pin.confirmedAt).toLocaleString('ru-RU')+'. Повторная проверка не гарантирована.';
+        document.getElementById('saved-link').href=savedLink(pin);
+      }}
+      document.getElementById('save-proxy').hidden=!current||Boolean(pin)||transport!=='mtproto';
+      document.getElementById('fallback').hidden=Boolean(current);
       const msg=document.getElementById('pool-message');
       const rebuild=document.getElementById('rebuild');
       const mode=document.getElementById('switch-transport');
       mode.textContent=transport==='mtproto'?'Показать резерв SOCKS5':'Вернуться к MTProto';
       msg.hidden=Boolean(current);rebuild.hidden=Boolean(current);
-      if(current) current.card.style.display='block';
-      else msg.textContent='Нет новых свежих '+transport.toUpperCase()+' вариантов. Не показываем старые адреса повторно.';
+      if(current?.card) current.card.style.display='block';
+      if(!current) msg.textContent='Нет новых свежих '+transport.toUpperCase()+' вариантов. Последняя сборка: '+new Date(GENERATED_AT).toLocaleString('ru-RU')+'.';
     }}
+    document.getElementById('save-proxy').addEventListener('click',()=>{{
+      if(current?.card&&transport==='mtproto'){{
+        const p={{server:current.server,port:current.port,secret:current.secret,protocol:'mtproto',confirmedAt:new Date().toISOString()}};
+        if(validSaved(p,Date.now())){{setSaved(p);render();}}
+      }}
+    }});
     document.getElementById('new-pool').addEventListener('click',()=>{{
       if(current){{
         skipped=skipEndpoint(skipped,current,Date.now());
+        if(saved&&endpoint(saved)===endpoint(current))setSaved(null);
         try{{localStorage.setItem(key,JSON.stringify(skipped));}}catch{{}}
         render();
       }} else {{
@@ -362,7 +386,16 @@ def main():
       transport=transport==='mtproto'?'socks5':'mtproto';render();
     }});
     window.addEventListener('pageshow',render);
-    setInterval(render,60000);
+    async function checkNewBuild(){{
+      render();if(current)return;
+      try{{
+        const url=new URL('index.html',location.href);url.searchParams.set('refresh',String(Date.now()));
+        const response=await fetch(url,{{cache:'no-store'}});if(!response.ok)return;
+        const match=(await response.text()).match(/const GENERATED_AT='([^']+)'/);
+        if(match&&Date.parse(match[1])>Date.parse(GENERATED_AT))location.replace(url.toString());
+      }}catch{{}}
+    }}
+    setInterval(checkNewBuild,60000);
     render();
     </script></body></html>'''
     Path("index.html").write_text(page,encoding="utf-8")

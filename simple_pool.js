@@ -10,9 +10,16 @@ export function skipEndpoint(state,p,now) {
   const next=Object.fromEntries(Object.entries(state||{}).filter(([,t])=>now-Number(t)<WEEK));
   next[endpoint(p)]=now;return next;
 }
-export function chooseNext(items,state,now,protocol='mtproto') {
-  return items.find(p=>(p.protocol||'mtproto')===protocol&&fresh(p.verifiedAt,now)&&fresh(p.regionAt,now)&&
-    !(Number(state?.[endpoint(p)])>0&&now-Number(state[endpoint(p)])<WEEK))||null;
+export function freshCandidates(items,now,protocol='mtproto') {
+  return items.filter(p=>(p.protocol||'mtproto')===protocol&&fresh(p.verifiedAt,now)&&fresh(p.regionAt,now));
+}
+export function chooseNext(items,state,now,protocol='mtproto',bad={}) {
+  return freshCandidates(items,now,protocol).find(p=>{
+    const k=endpoint(p), skipped=Number(state?.[k])||0, failed=Number(bad?.[k])||0;
+    if(failed>0&&now-failed<WEEK)return false;
+    // A skip is not a failure: allow a new verified observation after a cooldown.
+    return !skipped||now-skipped>=WEEK||(now-skipped>=HOUR&&Date.parse(p.verifiedAt)>skipped&&Date.parse(p.regionAt)>skipped);
+  })||null;
 }
 
 // A personally confirmed proxy is not a fresh network check. Keep it separately.

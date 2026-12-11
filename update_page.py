@@ -309,8 +309,9 @@ def main():
     {''.join(cards)}
     <section id="saved-proxy" hidden><div class="host" id="saved-host"></div><div class="meta" id="saved-meta"></div><a class="btn open" id="saved-link">▶ Подключить</a></section>
     <button id="save-proxy" hidden style="background:none;border:0;color:#176caa;cursor:pointer;padding:5px 0">Сохранить рабочий прокси</button>
+    <button id="bad-proxy" hidden style="background:none;border:0;color:#a33;cursor:pointer;padding:5px 0">Не работает</button>
     <button class="btn refresh" id="new-pool">↻ Новый пул</button>
-    <div class="hint">Новый пул пропускает текущий адрес и показывает следующий, если он есть. Пропущенные серверы не повторяются в этом браузере 7 дней. Проверка из другой сети не гарантирует работу у твоего оператора.</div>
+    <div class="hint">Новый пул пропускает текущий адрес и показывает следующий, если он есть. Пропущенный адрес может вернуться только после новой проверки из обеих сетей и не раньше чем через час. Подтверждённые нерабочие исключаются на 7 дней. Проверка из другой сети не гарантирует работу у твоего оператора.</div>
     <div id="rebuild" hidden class="hint"><a href="https://github.com/vldik-hue/mtproto-proxy-page/actions/workflows/update-page.yml" target="_blank" rel="noopener">Запустить новую проверку на GitHub</a> (Run workflow; нужен доступ к репозиторию). Запланировано каждый час, возможны задержки.</div>
     <div class="hint" id="fallback" hidden>Пока нет свежего пула: <a href="{LATEST_RELEASE}">TgWsProxy</a> · <a href="https://tgproxy.pink/">TGProxy Pink</a> · <a href="https://0xradikal.github.io/Free-Telegram-Proxy/">Radikal</a>. Это отдельные источники, а не проверенные нами варианты.</div>
     <details class="reserve"><summary>Другие способы подключения</summary>
@@ -323,7 +324,7 @@ def main():
     <noscript>Для выбора следующего прокси включи JavaScript. Резервные ссылки доступны без него.</noscript>
     <script type="module">
     import {{ loadFeedback }} from './learning.js';
-    import {{ chooseNext, endpoint, skipEndpoint, validSaved, savedLink }} from './simple_pool.js?v=2';
+    import {{ chooseNext, freshCandidates, endpoint, skipEndpoint, validSaved, savedLink }} from './simple_pool.js?v=3';
     const GENERATED_AT='{generated_iso}';
     const cards=Array.from(document.querySelectorAll('[data-proxy-id]'));
     const all=cards.map(card=>({{id:card.dataset.proxyId,server:card.dataset.server,port:card.dataset.port,
@@ -337,18 +338,21 @@ def main():
     try{{saved=JSON.parse(localStorage.getItem(savedKey)||'null');}}catch{{}}
     let transport='mtproto',current=null;
     function setSaved(p){{saved=p;try{{if(p)localStorage.setItem(savedKey,JSON.stringify(p));else localStorage.removeItem(savedKey);}}catch{{}}}}
+    const badKey='proxy-confirmed-bad-v1';
+    let bad={{}};
+    try{{bad=JSON.parse(localStorage.getItem(badKey)||'{{}}')||{{}};}}catch{{}}
     const seen=new Set();
     for(const e of loadFeedback(localStorage).events||[]) {{
       const id=(e.protocol||'mtproto')+':'+e.id;
       if(seen.has(id))continue;seen.add(id);
       if(e.kind==='bad'&&e.server&&e.port) {{
-        const k=endpoint(e);skipped[k]=Math.max(Number(skipped[k])||0,Date.parse(e.at)||0);
+        const k=endpoint(e);bad[k]=Math.max(Number(bad[k])||0,Date.parse(e.at)||0);
       }}
     }}
     function render(){{
       cards.forEach(c=>c.style.display='none');
       const pin=transport==='mtproto'&&validSaved(saved,Date.now())?saved:null;
-      current=pin||chooseNext(all,skipped,Date.now(),transport);
+      current=pin||chooseNext(all,skipped,Date.now(),transport,bad);
       const savedBox=document.getElementById('saved-proxy');
       savedBox.hidden=!pin;
       if(pin){{
@@ -357,6 +361,7 @@ def main():
         document.getElementById('saved-link').href=savedLink(pin);
       }}
       document.getElementById('save-proxy').hidden=!current||Boolean(pin)||transport!=='mtproto';
+      document.getElementById('bad-proxy').hidden=!current;
       document.getElementById('fallback').hidden=Boolean(current);
       const msg=document.getElementById('pool-message');
       const rebuild=document.getElementById('rebuild');
@@ -364,13 +369,25 @@ def main():
       mode.textContent=transport==='mtproto'?'Показать резерв SOCKS5':'Вернуться к MTProto';
       msg.hidden=Boolean(current);rebuild.hidden=Boolean(current);
       if(current?.card) current.card.style.display='block';
-      if(!current) msg.textContent='Нет новых свежих '+transport.toUpperCase()+' вариантов. Последняя сборка: '+new Date(GENERATED_AT).toLocaleString('ru-RU')+'.';
+      if(!current){{
+        const fresh=freshCandidates(all,Date.now(),transport).length;
+        const total=all.filter(p=>p.protocol===transport).length;
+        const reason=fresh?'Свежие варианты уже пропущены или отмечены нерабочими.':total?'Срок проверки вариантов истёк.':'Сборка не нашла подходящих вариантов.';
+        msg.textContent=reason+' Последняя сборка: '+new Date(GENERATED_AT).toLocaleString('ru-RU')+'. Ожидается новая проверка.';
+      }}
     }}
     document.getElementById('save-proxy').addEventListener('click',()=>{{
       if(current?.card&&transport==='mtproto'){{
         const p={{server:current.server,port:current.port,secret:current.secret,protocol:'mtproto',confirmedAt:new Date().toISOString()}};
         if(validSaved(p,Date.now())){{setSaved(p);render();}}
       }}
+    }});
+    document.getElementById('bad-proxy').addEventListener('click',()=>{{
+      if(!current)return;
+      bad=skipEndpoint(bad,current,Date.now());
+      if(saved&&endpoint(saved)===endpoint(current))setSaved(null);
+      try{{localStorage.setItem(badKey,JSON.stringify(bad));}}catch{{}}
+      render();
     }});
     document.getElementById('new-pool').addEventListener('click',()=>{{
       if(current){{

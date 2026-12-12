@@ -1,22 +1,39 @@
 {
   "proxies": {
-    "fc2d3d79": {
+    "36e0ba86": {
       "protocol": "socks5",
-      "server": "162.253.68.97",
-      "port": 4145,
+      "server": "192.111.130.5",
+      "port": 17002,
       "user": "",
       "pass": "",
       "source": "ProxyScrape live",
-      "last_seen": "2026-12-11T15:45:41.949739+00:00"
+      "last_seen": "2026-12-12T08:24:29.651788+00:00"
     },
-    "e87d1846": {
+    "29a0c3f9": {
       "protocol": "socks5",
-      "server": "107.152.98.5",
+      "server": "184.170.248.5",
       "port": 4145,
       "user": "",
       "pass": "",
       "source": "ProxyScrape live",
-      "last_seen": "2026-12-11T15:45:41.949735+00:00"
+      "last_seen": "2026-12-12T08:24:29.651782+00:00"
+    },
+    "d7a00f27": {
+      "protocol": "mtproto",
+      "server": "64.226.89.190",
+      "port": 8443,
+      "secret": "7d2fae0d95baef4baf5ce6b747ed3954",
+      "source": "TGProxy Pink + Radikal Stable",
+      "last_seen": "2026-12-12T08:24:29.651776+00:00",
+      "verified_at": "2026-12-12T08:24:09.294924+00:00",
+      "moscow_checked": "2026-12-12T07:30:06+00:00",
+      "uptime": 1.0,
+      "checks": 96,
+      "live_ms": [
+        347,
+        325,
+        322
+      ]
     },
     "f9faf3ea": {
       "protocol": "mtproto",
@@ -24,15 +41,15 @@
       "port": 443,
       "secret": "ee22b3c977c97a3a27c585479d4952c0646769742e7a68616f706e2e78797a",
       "source": "TGProxy Pink + Radikal Stable",
-      "last_seen": "2026-12-11T18:54:58.042613+00:00",
-      "verified_at": "2026-12-11T18:54:37.241142+00:00",
-      "moscow_checked": "2026-12-11T17:39:18+00:00",
+      "last_seen": "2026-12-12T08:24:29.651772+00:00",
+      "verified_at": "2026-12-12T08:24:10.275401+00:00",
+      "moscow_checked": "2026-12-12T07:34:31+00:00",
       "uptime": 1.0,
       "checks": 96,
       "live_ms": [
-        778,
-        799,
-        1121
+        668,
+        702,
+        704
       ]
     },
     "288363af": {
@@ -41,16 +58,85 @@
       "port": 8443,
       "secret": "ee41e92aedf3d52bd47aa08c1c8faedc3e7777772e796f74612e7275",
       "source": "TGProxy Pink + Radikal Stable",
-      "last_seen": "2026-12-11T18:54:58.042604+00:00",
-      "verified_at": "2026-12-11T18:54:32.780973+00:00",
-      "moscow_checked": "2026-12-11T17:32:45+00:00",
+      "last_seen": "2026-12-12T08:24:29.651767+00:00",
+      "verified_at": "2026-12-12T08:24:06.346577+00:00",
+      "moscow_checked": "2026-12-12T07:31:21+00:00",
       "uptime": 1.0,
       "checks": 96,
       "live_ms": [
-        472,
-        468,
-        594
+        466,
+        469,
+        468
       ]
+    },
+    "2705e1ef": {
+      "protocol": "mtproto",
+      "server": "ams2.tlgfast.com",
+      "port": 443,
+      "secret": "ee2a4905e52c0b5fa1b009ec835de0e9b6616d73322e746c67666173742e636f6d",
+      "source": "TGProxy Pink + Radikal Stable",
+      "last_seen": "2026-12-12T08:24:29.651762+00:00",
+      "verified_at": "2026-12-12T08:24:06.300140+00:00",
+      "moscow_checked": "2026-12-12T07:30:43+00:00",
+      "uptime": 1.0,
+      "checks": 96,
+      "live_ms": [
+        470,
+        425,
+        419
+      ]
+    },
+    "b58919ca": {
+      "protocol": "mtproto",
+      "server": "54.93.154.243",
+      "port": 443,
+      "secret": "eea960c627c9977dcc34bf38a92785a1d97777772e6177732e636f6d",
+      "source": "TGProxy Pink + Radikal Stable",
+      "last_seen": "2026-12-12T08:24:29.651754+00:00",
+      "verified_at": "2026-12-12T08:24:06.193508+00:00",
+      "moscow_checked": "2026-12-12T07:30:17+00:00",
+      "uptime": 1.0,
+      "checks": 96,
+      "live_ms": [
+        426,
+        417,
+        407
+      ]
+    },
+    "f8672221": {
+      "protocol": "mtproto",
+      "server": "tnnls.k.vu",
+      "port": 443,
+      "secret": "eefcbdb7ddc543db19046e07a2861cf5ee746e6e6c732e6b2e7675",
+      "source": "TGProxy Pink + Radikal Stable",
+      "last_seen": "2026-12-12T08:24:29.651732+00:00",
+      "verified_at": "2026-12-12T08:24:07.138718+00:00",
+      "moscow_checked": "2026-12-12T07:32:06+00:00",
+      "uptime": 1.0,
+      "checks": 96,
+      "live_ms": [
+        695,
+        624,
+        833
+      ]
+    },
+    "523a23f9": {
+      "protocol": "socks5",
+      "server": "199.66.182.243",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-11T18:54:58.042625+00:00"
+    },
+    "444384fe": {
+      "protocol": "socks5",
+      "server": "107.174.30.93",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-11T18:54:58.042620+00:00"
     },
     "afe4aac1": {
       "protocol": "mtproto",
@@ -67,23 +153,6 @@
         602,
         624,
         623
-      ]
-    },
-    "2705e1ef": {
-      "protocol": "mtproto",
-      "server": "ams2.tlgfast.com",
-      "port": 443,
-      "secret": "ee2a4905e52c0b5fa1b009ec835de0e9b6616d73322e746c67666173742e636f6d",
-      "source": "TGProxy Pink + Radikal Stable",
-      "last_seen": "2026-12-11T18:54:58.042599+00:00",
-      "verified_at": "2026-12-11T18:54:32.531873+00:00",
-      "moscow_checked": "2026-12-11T17:31:25+00:00",
-      "uptime": 1.0,
-      "checks": 96,
-      "live_ms": [
-        395,
-        452,
-        429
       ]
     },
     "46ae7a5e": {
@@ -103,22 +172,23 @@
         444
       ]
     },
-    "b58919ca": {
-      "protocol": "mtproto",
-      "server": "54.93.154.243",
-      "port": 443,
-      "secret": "eea960c627c9977dcc34bf38a92785a1d97777772e6177732e636f6d",
-      "source": "TGProxy Pink + Radikal Stable",
-      "last_seen": "2026-12-11T18:54:58.042570+00:00",
-      "verified_at": "2026-12-11T18:54:32.497768+00:00",
-      "moscow_checked": "2026-12-11T17:30:49+00:00",
-      "uptime": 1.0,
-      "checks": 96,
-      "live_ms": [
-        417,
-        419,
-        415
-      ]
+    "fc2d3d79": {
+      "protocol": "socks5",
+      "server": "162.253.68.97",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-11T15:45:41.949739+00:00"
+    },
+    "e87d1846": {
+      "protocol": "socks5",
+      "server": "107.152.98.5",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-11T15:45:41.949735+00:00"
     },
     "c7e3064f": {
       "protocol": "socks5",
@@ -389,23 +459,6 @@
         577
       ]
     },
-    "f8672221": {
-      "protocol": "mtproto",
-      "server": "tnnls.k.vu",
-      "port": 443,
-      "secret": "eefcbdb7ddc543db19046e07a2861cf5ee746e6e6c732e6b2e7675",
-      "source": "TGProxy Pink + Radikal Stable",
-      "last_seen": "2026-12-08T05:23:55.143269+00:00",
-      "verified_at": "2026-12-08T05:23:33.186253+00:00",
-      "moscow_checked": "2026-12-08T04:33:50+00:00",
-      "uptime": 1.0,
-      "checks": 96,
-      "live_ms": [
-        692,
-        769,
-        693
-      ]
-    },
     "659c9d13": {
       "protocol": "socks5",
       "server": "104.37.135.145",
@@ -467,15 +520,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-06T18:54:04.849184+00:00"
-    },
-    "36e0ba86": {
-      "protocol": "socks5",
-      "server": "192.111.130.5",
-      "port": 17002,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-06T17:27:07.490536+00:00"
     },
     "ccf4299e": {
       "protocol": "socks5",
@@ -2620,14 +2664,6 @@
       "source": "zakky RU resilient",
       "last_seen": "2026-12-04T19:04:41.570817+00:00"
     },
-    "d7a00f27": {
-      "protocol": "mtproto",
-      "server": "64.226.89.190",
-      "port": 8443,
-      "secret": "7d2fae0d95baef4baf5ce6b747ed3954",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-04T19:04:41.570813+00:00"
-    },
     "278e99be": {
       "protocol": "mtproto",
       "server": "kvas.kemerovo.online",
@@ -3270,24 +3306,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-03T16:35:41.787571+00:00"
-    },
-    "523a23f9": {
-      "protocol": "socks5",
-      "server": "199.66.182.243",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-11T18:54:58.042625+00:00"
-    },
-    "444384fe": {
-      "protocol": "socks5",
-      "server": "107.174.30.93",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-11T18:54:58.042620+00:00"
     },
     "7343b4ee": {
       "protocol": "mtproto",
@@ -4215,14 +4233,6 @@
       "secret": "ee1603010200010001fc030386e24c3add626973636f7474692e79656b74616e65742e636f6d",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356410+00:00"
-    },
-    "6a88148a": {
-      "protocol": "mtproto",
-      "server": "dpi.esantion.info",
-      "port": 443,
-      "secret": "00000000000000000000000000000000",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-01T16:06:21.356395+00:00"
     }
   }
 }

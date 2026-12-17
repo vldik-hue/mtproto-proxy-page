@@ -1,5 +1,50 @@
 {
   "proxies": {
+    "51978c5e": {
+      "protocol": "socks5",
+      "server": "67.201.33.10",
+      "port": 25283,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T19:56:28.803344+00:00"
+    },
+    "b121f77d": {
+      "protocol": "socks5",
+      "server": "138.68.60.8",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T19:56:28.803320+00:00"
+    },
+    "2fe0fffa": {
+      "protocol": "socks5",
+      "server": "45.61.188.134",
+      "port": 44499,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T15:20:21.064397+00:00"
+    },
+    "eb4602dc": {
+      "protocol": "socks5",
+      "server": "198.199.86.11",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T07:43:33.567370+00:00"
+    },
+    "b6217e1c": {
+      "protocol": "socks5",
+      "server": "47.85.9.228",
+      "port": 10800,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T07:43:33.567350+00:00"
+    },
     "d9c27151": {
       "protocol": "socks5",
       "server": "68.71.243.14",
@@ -63,24 +108,6 @@
       "source": "ProxyScrape live",
       "last_seen": "2026-12-15T17:00:26.311102+00:00"
     },
-    "b6217e1c": {
-      "protocol": "socks5",
-      "server": "47.85.9.228",
-      "port": 10800,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T07:43:33.567350+00:00"
-    },
-    "b121f77d": {
-      "protocol": "socks5",
-      "server": "138.68.60.8",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T15:20:21.064419+00:00"
-    },
     "d540d84b": {
       "protocol": "socks5",
       "server": "107.174.30.94",
@@ -89,15 +116,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-14T05:17:42.595214+00:00"
-    },
-    "2fe0fffa": {
-      "protocol": "socks5",
-      "server": "45.61.188.134",
-      "port": 44499,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T15:20:21.064397+00:00"
     },
     "f0c57407": {
       "protocol": "socks5",
@@ -529,15 +547,6 @@
         972,
         935
       ]
-    },
-    "eb4602dc": {
-      "protocol": "socks5",
-      "server": "198.199.86.11",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T07:43:33.567370+00:00"
     },
     "1e38057b": {
       "protocol": "mtproto",
@@ -4278,14 +4287,6 @@
       "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356518+00:00"
-    },
-    "bd3d9cc6": {
-      "protocol": "mtproto",
-      "server": "www.old-but-new.co.uk",
-      "port": 443,
-      "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356516+00:00"
     }
   }
 }

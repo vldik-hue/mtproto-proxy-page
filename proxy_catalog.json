@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "d9c27151": {
+      "protocol": "socks5",
+      "server": "68.71.243.14",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T01:00:47.045059+00:00"
+    },
+    "ea41b01d": {
+      "protocol": "socks5",
+      "server": "68.71.249.158",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T01:00:47.045036+00:00"
+    },
     "cbe6876e": {
       "protocol": "socks5",
       "server": "142.54.231.38",
@@ -53,15 +71,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-15T17:00:26.311078+00:00"
-    },
-    "ea41b01d": {
-      "protocol": "socks5",
-      "server": "68.71.249.158",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-14T23:16:44.175341+00:00"
     },
     "b121f77d": {
       "protocol": "socks5",
@@ -4277,14 +4286,6 @@
       "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356516+00:00"
-    },
-    "1772ad1e": {
-      "protocol": "mtproto",
-      "server": "feed.proxyvpn.ink",
-      "port": 443,
-      "secret": "eef9cbb3978cf95814666a7760fec37f90666565642e70726f787976706e2e696e6b",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356512+00:00"
     }
   }
 }

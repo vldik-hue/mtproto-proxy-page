@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "ec338f53": {
+      "protocol": "socks5",
+      "server": "199.116.114.11",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T23:50:28.101797+00:00"
+    },
+    "48baacfc": {
+      "protocol": "socks5",
+      "server": "192.252.220.92",
+      "port": 17328,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-17T23:50:28.101776+00:00"
+    },
     "51978c5e": {
       "protocol": "socks5",
       "server": "67.201.33.10",
@@ -80,15 +98,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-16T19:06:33.984558+00:00"
-    },
-    "ec338f53": {
-      "protocol": "socks5",
-      "server": "199.116.114.11",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-16T08:09:07.763657+00:00"
     },
     "659c9d13": {
       "protocol": "socks5",
@@ -4279,14 +4288,6 @@
       "secret": "eeddff05e65a69a6a7fd1a28a28a121fff7765622e62616c652e6169",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356522+00:00"
-    },
-    "ad0d5ddd": {
-      "protocol": "mtproto",
-      "server": "portal.jinxandjack.co.uk",
-      "port": 443,
-      "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356518+00:00"
     }
   }
 }

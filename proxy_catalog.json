@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "07a8973d": {
+      "protocol": "socks5",
+      "server": "199.102.106.94",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-18T05:50:53.160420+00:00"
+    },
+    "eb4602dc": {
+      "protocol": "socks5",
+      "server": "198.199.86.11",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-18T05:50:53.160379+00:00"
+    },
     "ec338f53": {
       "protocol": "socks5",
       "server": "199.116.114.11",
@@ -44,15 +62,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-17T15:20:21.064397+00:00"
-    },
-    "eb4602dc": {
-      "protocol": "socks5",
-      "server": "198.199.86.11",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T07:43:33.567370+00:00"
     },
     "b6217e1c": {
       "protocol": "socks5",
@@ -4280,14 +4289,6 @@
       "secret": "eeddffffffc5a1168b2ff3eba31cbfffff7765622e62616c652e6169",
       "source": "zakky RU resilient",
       "last_seen": "2026-12-01T16:06:21.356524+00:00"
-    },
-    "cc418185": {
-      "protocol": "mtproto",
-      "server": "portal.old-but-new.co.uk",
-      "port": 443,
-      "secret": "eeddff05e65a69a6a7fd1a28a28a121fff7765622e62616c652e6169",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-01T16:06:21.356522+00:00"
     }
   }
 }

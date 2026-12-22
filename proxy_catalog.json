@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "3b265e23": {
+      "protocol": "socks5",
+      "server": "142.54.235.9",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T01:49:43.390380+00:00"
+    },
+    "20398a74": {
+      "protocol": "socks5",
+      "server": "199.102.104.70",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T01:49:43.390357+00:00"
+    },
     "a4f64375": {
       "protocol": "socks5",
       "server": "67.201.58.190",
@@ -35,15 +53,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-21T09:36:52.260600+00:00"
-    },
-    "3b265e23": {
-      "protocol": "socks5",
-      "server": "142.54.235.9",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-21T02:35:02.198838+00:00"
     },
     "4aadf15e": {
       "protocol": "socks5",
@@ -4288,14 +4297,6 @@
       "secret": "eeee2df95325c79fa3a3b5a559bd59adfd706c617932676f2e636c6f7564",
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-02T13:53:47.221768+00:00"
-    },
-    "141b163d": {
-      "protocol": "mtproto",
-      "server": "176.117.107.251",
-      "port": 443,
-      "secret": "dd27729feca8dbcd8008c3fa4f12d92793",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-02T13:53:47.221749+00:00"
     }
   }
 }

@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "6a4a2383": {
+      "protocol": "socks5",
+      "server": "198.8.84.3",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T09:28:59.997390+00:00"
+    },
+    "2fe0fffa": {
+      "protocol": "socks5",
+      "server": "45.61.188.134",
+      "port": 44499,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T09:28:59.997365+00:00"
+    },
     "3b265e23": {
       "protocol": "socks5",
       "server": "142.54.235.9",
@@ -287,15 +305,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-17T19:56:28.803344+00:00"
-    },
-    "2fe0fffa": {
-      "protocol": "socks5",
-      "server": "45.61.188.134",
-      "port": 44499,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-17T15:20:21.064397+00:00"
     },
     "cbe6876e": {
       "protocol": "socks5",
@@ -4289,14 +4298,6 @@
       "secret": "ee47865459ee8e60d17b7374b5c7b53d086d6170792e636f6d",
       "source": "dubblebyte handshake",
       "last_seen": "2026-12-02T13:53:47.221830+00:00"
-    },
-    "2c963f89": {
-      "protocol": "mtproto",
-      "server": "2.27.42.26",
-      "port": 443,
-      "secret": "eeee2df95325c79fa3a3b5a559bd59adfd706c617932676f2e636c6f7564",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-12-02T13:53:47.221768+00:00"
     }
   }
 }

@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "a169a986": {
+      "protocol": "socks5",
+      "server": "206.220.175.2",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T17:10:17.954670+00:00"
+    },
+    "6b31890e": {
+      "protocol": "socks5",
+      "server": "142.54.228.193",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-22T17:10:17.954646+00:00"
+    },
     "6a4a2383": {
       "protocol": "socks5",
       "server": "198.8.84.3",
@@ -197,15 +215,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-19T18:46:43.009783+00:00"
-    },
-    "6b31890e": {
-      "protocol": "socks5",
-      "server": "142.54.228.193",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-19T14:34:46.591425+00:00"
     },
     "b89f8b9d": {
       "protocol": "socks5",
@@ -4290,14 +4299,6 @@
       "secret": "dd79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-02T13:53:47.221832+00:00"
-    },
-    "4176ff17": {
-      "protocol": "mtproto",
-      "server": "teledomen.lol",
-      "port": 443,
-      "secret": "ee47865459ee8e60d17b7374b5c7b53d086d6170792e636f6d",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-12-02T13:53:47.221830+00:00"
     }
   }
 }

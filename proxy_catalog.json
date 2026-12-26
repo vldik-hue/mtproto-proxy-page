@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "11b6d5b3": {
+      "protocol": "socks5",
+      "server": "192.252.209.158",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-26T15:51:48.717725+00:00"
+    },
+    "67a4e710": {
+      "protocol": "socks5",
+      "server": "199.58.184.97",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-26T15:51:48.717707+00:00"
+    },
     "2d8ddaba": {
       "protocol": "socks5",
       "server": "192.111.137.34",
@@ -4289,22 +4307,6 @@
       "secret": "79e344818749bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-02T13:53:47.221937+00:00"
-    },
-    "a309a516": {
-      "protocol": "mtproto",
-      "server": "5.222.26.56",
-      "port": 8443,
-      "secret": "dd104462821249bd7ac519130220c25d09",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-02T13:53:47.221921+00:00"
-    },
-    "c983ad48": {
-      "protocol": "mtproto",
-      "server": "barsik.subaru-volga.com",
-      "port": 443,
-      "secret": "ee04daa35f7150d1d16c43f270c26831086a61726b6f2e6d79726b612e6469676974616c",
-      "source": "dubblebyte handshake",
-      "last_seen": "2026-12-02T13:53:47.221911+00:00"
     }
   }
 }

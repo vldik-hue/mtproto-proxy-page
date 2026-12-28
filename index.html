@@ -10,9 +10,29 @@
     a{color:#176caa}details{margin-top:20px}summary{cursor:pointer;font-weight:700}.hint{margin:10px 0}.reserve a{display:block;margin:9px 0}[hidden]{display:none!important}
     </style></head><body>
     <h1>Telegram — прокси</h1>
-    <div class="lead">Обновлено: 28.12.2026 06:12 UTC+3. Показываем один вариант за раз.</div>
+    <div class="lead">Обновлено: 28.12.2026 15:19 UTC+3. Показываем один вариант за раз.</div>
     <section id="pool-message" aria-live="polite">Загрузка проверенных вариантов…</section>
-    
+    <div class="card" data-proxy-id="c44e1c63" data-index="0" data-source="ProxyScrape live" data-port="10000" data-kind="socks5" data-server="142.93.151.53" data-domain="142.93.151.53" data-secret="" data-user="" data-pass="" data-protocol="socks5" style="display:none">
+        <div class="top">
+          <div class="num">S1</div>
+          <div class="host">142.93.151.53:10000</div>
+          <span id="status-c44e1c63" class="status"></span>
+        </div>
+        <div class="meta">SOCKS5 · handshake + Telegram CONNECT OK · 108 мс · ProxyScrape live</div>
+        <div class="actions">
+          <a class="btn open" data-attempt-link href="tg://socks?server=142.93.151.53&amp;port=10000">▶ Подключить</a>
+        </div>
+        </div><div class="card" data-proxy-id="1fd3cd9c" data-index="1" data-source="ProxyScrape live" data-port="40000" data-kind="socks5" data-server="70.38.101.182" data-domain="70.38.101.182" data-secret="" data-user="" data-pass="" data-protocol="socks5" style="display:none">
+        <div class="top">
+          <div class="num">S2</div>
+          <div class="host">70.38.101.182:40000</div>
+          <span id="status-1fd3cd9c" class="status"></span>
+        </div>
+        <div class="meta">SOCKS5 · handshake + Telegram CONNECT OK · 200 мс · ProxyScrape live</div>
+        <div class="actions">
+          <a class="btn open" data-attempt-link href="tg://socks?server=70.38.101.182&amp;port=40000">▶ Подключить</a>
+        </div>
+        </div>
     <section id="saved-proxy" hidden><div class="host" id="saved-host"></div><div class="meta" id="saved-meta"></div><a class="btn open" id="saved-link">▶ Подключить</a></section>
     <button id="save-proxy" hidden style="background:none;border:0;color:#176caa;cursor:pointer;padding:5px 0">Сохранить рабочий прокси</button>
     <button id="bad-proxy" hidden style="background:none;border:0;color:#a33;cursor:pointer;padding:5px 0">Не работает</button>
@@ -31,7 +51,7 @@
     <script type="module">
     import { loadFeedback } from './learning.js';
     import { chooseNext, freshCandidates, endpoint, skipEndpoint, validSaved, savedLink } from './simple_pool.js?v=3';
-    const GENERATED_AT='2026-12-28T03:12:55.444038+00:00';
+    const GENERATED_AT='2026-12-28T12:19:53.325760+00:00';
     const cards=Array.from(document.querySelectorAll('[data-proxy-id]'));
     const all=cards.map(card=>({id:card.dataset.proxyId,server:card.dataset.server,port:card.dataset.port,
       protocol:card.dataset.protocol,secret:card.dataset.secret,verifiedAt:card.dataset.verifiedAt||GENERATED_AT,

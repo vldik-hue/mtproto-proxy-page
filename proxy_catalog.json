@@ -1,5 +1,23 @@
 {
   "proxies": {
+    "1fd3cd9c": {
+      "protocol": "socks5",
+      "server": "70.38.101.182",
+      "port": 40000,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-28T12:19:53.321309+00:00"
+    },
+    "c44e1c63": {
+      "protocol": "socks5",
+      "server": "142.93.151.53",
+      "port": 10000,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2026-12-28T12:19:53.321287+00:00"
+    },
     "5332c140": {
       "protocol": "socks5",
       "server": "192.252.210.233",
@@ -4294,22 +4312,6 @@
       "secret": "eedb90c023c0d4c88896496f718461762c7777772e6d6963726f736f66742e636f6d",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-02T13:53:47.222003+00:00"
-    },
-    "7b66fb2d": {
-      "protocol": "mtproto",
-      "server": "65.109.98.231",
-      "port": 443,
-      "secret": "dd79e7010200010007f0030386e24c3add",
-      "source": "aviamasters RU verified",
-      "last_seen": "2026-12-02T13:53:47.221996+00:00"
-    },
-    "7ffb45fa": {
-      "protocol": "mtproto",
-      "server": "213.182.213.250",
-      "port": 443,
-      "secret": "eedd0d34d34d34d34d34d34d34d34d34d3636861746770742e636f6d",
-      "source": "zakky RU resilient",
-      "last_seen": "2026-12-02T13:53:47.221977+00:00"
     }
   }
 }

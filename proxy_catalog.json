@@ -1,5 +1,59 @@
 {
   "proxies": {
+    "1279b066": {
+      "protocol": "socks5",
+      "server": "68.71.249.153",
+      "port": 48606,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T20:23:59.973187+00:00"
+    },
+    "14090d69": {
+      "protocol": "socks5",
+      "server": "137.175.22.196",
+      "port": 1088,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T20:23:59.973159+00:00"
+    },
+    "d9c27151": {
+      "protocol": "socks5",
+      "server": "68.71.243.14",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T11:45:36.862557+00:00"
+    },
+    "3b7b2217": {
+      "protocol": "socks5",
+      "server": "67.201.39.14",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T11:45:36.862534+00:00"
+    },
+    "2022ea51": {
+      "protocol": "socks5",
+      "server": "68.71.254.6",
+      "port": 4145,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T03:09:18.202983+00:00"
+    },
+    "b121f77d": {
+      "protocol": "socks5",
+      "server": "138.68.60.8",
+      "port": 1080,
+      "user": "",
+      "pass": "",
+      "source": "ProxyScrape live",
+      "last_seen": "2027-01-01T03:09:18.202960+00:00"
+    },
     "ea41b01d": {
       "protocol": "socks5",
       "server": "68.71.249.158",
@@ -153,15 +207,6 @@
       "source": "ProxyScrape live",
       "last_seen": "2026-12-29T13:54:28.587105+00:00"
     },
-    "d9c27151": {
-      "protocol": "socks5",
-      "server": "68.71.243.14",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2027-01-01T11:45:36.862557+00:00"
-    },
     "07a8973d": {
       "protocol": "socks5",
       "server": "199.102.106.94",
@@ -225,15 +270,6 @@
       "source": "ProxyScrape live",
       "last_seen": "2026-12-27T19:05:08.848457+00:00"
     },
-    "1279b066": {
-      "protocol": "socks5",
-      "server": "68.71.249.153",
-      "port": 48606,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2026-12-27T19:05:08.848432+00:00"
-    },
     "e56cc3fe": {
       "protocol": "socks5",
       "server": "142.54.226.214",
@@ -242,15 +278,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-27T13:54:10.850709+00:00"
-    },
-    "b121f77d": {
-      "protocol": "socks5",
-      "server": "138.68.60.8",
-      "port": 1080,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2027-01-01T03:09:18.202960+00:00"
     },
     "f0c57407": {
       "protocol": "socks5",
@@ -323,15 +350,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-26T01:39:47.348471+00:00"
-    },
-    "2022ea51": {
-      "protocol": "socks5",
-      "server": "68.71.254.6",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2027-01-01T03:09:18.202983+00:00"
     },
     "b89f8b9d": {
       "protocol": "socks5",
@@ -539,15 +557,6 @@
       "pass": "",
       "source": "ProxyScrape live",
       "last_seen": "2026-12-19T08:29:29.261024+00:00"
-    },
-    "3b7b2217": {
-      "protocol": "socks5",
-      "server": "67.201.39.14",
-      "port": 4145,
-      "user": "",
-      "pass": "",
-      "source": "ProxyScrape live",
-      "last_seen": "2027-01-01T11:45:36.862534+00:00"
     },
     "352814a7": {
       "protocol": "socks5",
@@ -4306,14 +4315,6 @@
       "secret": "dd104462821249bd7ac519130220c25d09",
       "source": "aviamasters RU verified",
       "last_seen": "2026-12-02T13:53:47.222057+00:00"
-    },
-    "f1d86382": {
-      "protocol": "mtproto",
-      "server": "exp.proxy.digitalresistance.dog",
-      "port": 443,
-      "secret": "eed41d8cd98f00b204e9800998ecf8322e7777772e676f6f676c652e636f6d",
-      "source": "tgmtproxy handshake",
-      "last_seen": "2026-12-02T13:53:47.222031+00:00"
     }
   }
 }
